@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/05 15:52:20 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/13 11:32:56 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PUSH_SWAP_H
 
 # include "include/libft.h"
+# include "include/ft_printf.h"
 
 int		main(void);
 int		ft_swap(ssize_t *c1, ssize_t *c2, int lst_choice);
