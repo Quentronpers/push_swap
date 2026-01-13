@@ -6,11 +6,30 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:35:28 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/13 14:29:12 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/13 15:50:38 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	ft_rr(t_list **lst_a, t_list **lst_b)
+{
+	t_list	*tmp;
+
+	if ((!lst_a || !*lst_a || !(*lst_a)->next)
+		|| (!lst_b || !*lst_b || !(*lst_b)->next))
+		return (0);
+	tmp = *lst_a;
+	*lst_a = (*lst_a)->next;
+	tmp->next = NULL;
+	ft_lstadd_back(lst_a, tmp);
+	tmp = *lst_b;
+	*lst_b = (*lst_b)->next;
+	tmp->next = NULL;
+	ft_lstadd_back(lst_b, tmp);
+	ft_putendl_fd("rr", 1);
+	return (1);
+}
 
 int	ft_rrx(t_list **lst, int lst_choice)
 {

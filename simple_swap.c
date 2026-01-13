@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:47:56 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/13 15:05:23 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/13 16:01:27 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,7 @@ static int	sort_three(t_list **lst)
 	else if (b > a && b > c)
 		count += ft_rrx(lst, 0);
 	if ((ssize_t)(*lst)->content > (ssize_t)(*lst)->next->content)
-		count += ft_swap((ssize_t *)&(*lst)->content,
-				(ssize_t *)&(*lst)->next->content, 0);
+		count += ft_swap(lst, 0);
 	return (count);
 }
 
@@ -71,8 +70,7 @@ int	simple_swap(t_list **lst_a, t_list **lst_b, int size)
 	{
 		min = get_min_value(*lst_a);
 		if ((ssize_t)(*lst_a)->next->content == min)
-			count += ft_swap((ssize_t *)&(*lst_a)->content,
-					(ssize_t *)&(*lst_a)->next->content, 0);
+			count += ft_swap(lst_a, 0);
 		while ((ssize_t)(*lst_a)->content != min)
 			count += ft_r(lst_a, 0);
 		count += ft_p(lst_b, lst_a, 1);
@@ -80,8 +78,7 @@ int	simple_swap(t_list **lst_a, t_list **lst_b, int size)
 	if (size == 3)
 		count += sort_three(lst_a);
 	else if (size == 2 && ((*lst_a)->content > (*lst_a)->next->content))
-		count += ft_swap((ssize_t *)&(*lst_a)->content,
-				(ssize_t *)&(*lst_a)->next->content, 0);
+		count += ft_swap(lst_a, 0);
 	while (*lst_b)
 		count += ft_p(lst_a, lst_b, 0);
 	return (count);
