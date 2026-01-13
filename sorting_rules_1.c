@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:35:28 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/05 16:08:59 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/13 14:28:24 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,12 +48,12 @@ int	ft_ss(ssize_t *c1a, ssize_t *c2a, ssize_t *c1b, ssize_t *c2b)
 	return (0);
 }
 
-void	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice)
+int	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice)
 {
 	t_list	*tmp;
 
 	if (!lst_from || !*lst_from)
-		return ;
+		return (0);
 	tmp = *lst_from;
 	*lst_from = (*lst_from)->next;
 	tmp->next = NULL;
@@ -62,14 +62,15 @@ void	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice)
 		ft_putendl_fd("pa", 1);
 	else if (lst_choice == 1)
 		ft_putendl_fd("pb", 1);
+	return (1);
 }
 
-void	ft_r(t_list **lst, int lst_choice)
+int	ft_r(t_list **lst, int lst_choice)
 {
 	t_list	*tmp;
 
 	if (!lst || !*lst || !(*lst)->next)
-		return ;
+		return (0);
 	tmp = *lst;
 	*lst = (*lst)->next;
 	tmp->next = NULL;
@@ -78,15 +79,16 @@ void	ft_r(t_list **lst, int lst_choice)
 		ft_putendl_fd("ra", 1);
 	else if (lst_choice == 1)
 		ft_putendl_fd("rb", 1);
+	return (1);
 }
 
-void	ft_rr(t_list **lst_a, t_list **lst_b)
+int	ft_rr(t_list **lst_a, t_list **lst_b)
 {
 	t_list	*tmp;
 
 	if ((!lst_a || !*lst_a || !(*lst_a)->next)
 		|| (!lst_b || !*lst_b || !(*lst_b)->next))
-		return ;
+		return (0);
 	tmp = *lst_a;
 	*lst_a = (*lst_a)->next;
 	tmp->next = NULL;
@@ -96,4 +98,5 @@ void	ft_rr(t_list **lst_a, t_list **lst_b)
 	tmp->next = NULL;
 	ft_lstadd_back(lst_b, tmp);
 	ft_putendl_fd("rr", 1);
+	return (1);
 }

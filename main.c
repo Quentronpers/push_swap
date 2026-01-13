@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 09:16:59 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/13 13:05:48 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/13 15:03:32 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	main(void)
 {
-	ssize_t		tab[6] = {2, 1, 3, 6, 5, 8};
+	ssize_t		tab[10] = {5, 3, 1, 6, 2, 10, 9, 8, 4, 7};
 	int		arraylength = sizeof(tab) / sizeof(tab[0]);
 	int		i = 0;
 	t_list	*lst_a = NULL;
@@ -25,6 +25,13 @@ int	main(void)
 		ft_lstadd_back(&lst_a, ft_lstnew((void *)tab[i]));
 		i++;
 	}
-	simple_swap(&lst_a, &lst_b);
+	i = simple_swap(&lst_a, &lst_b, arraylength);
+	ft_printf("Number of operations : %d\n--\n", i);
+	i = -1;
+	while (++i < arraylength)
+	{
+		ft_printf("%d, ", lst_a->content);
+		lst_a = lst_a->next;
+	}
 	return (0);
 }

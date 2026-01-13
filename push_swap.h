@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/13 13:02:36 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/13 14:53:20 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,11 @@
 
 int		main(void);
 int		ft_swap(ssize_t *c1, ssize_t *c2, int lst_choice);
-void	simple_swap(t_list **lst_a, t_list **lst_b);
-void	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice);
-void	ft_r(t_list **lst, int lst_choice);
-void	ft_rr(t_list **lst_a, t_list **lst_b);
-void	ft_rrx(t_list **lst, int lst_choice);
-void	ft_rrr(t_list **lst_a, t_list **lst_b);
+int		simple_swap(t_list **lst_a, t_list **lst_b, int size);
+int		ft_p(t_list **lst_to, t_list **lst_from, int lst_choice);
+int		ft_r(t_list **lst, int lst_choice);
+int		ft_rr(t_list **lst_a, t_list **lst_b);
+int		ft_rrx(t_list **lst, int lst_choice);
+int		ft_rrr(t_list **lst_a, t_list **lst_b);
 
 #endif
