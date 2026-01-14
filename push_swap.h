@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 13:42:00 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:30:38 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,33 @@
 # include "include/libft.h"
 # include "include/ft_printf.h"
 
-int		main(void);
-int		selection_sort(t_list **lst_a, t_list **lst_b, int size);
-int		radix_sort(t_list **lst_a, t_list **lst_b, int size);
-int		ft_swap(t_list **lst, int lst_choice);
-int		ft_ss(t_list **lst_a, t_list **lst_b);
-int		ft_p(t_list **lst_to, t_list **lst_from, int lst_choice);
-int		ft_r(t_list **lst, int lst_choice);
-int		ft_rr(t_list **lst_a, t_list **lst_b);
-int		ft_rrx(t_list **lst, int lst_choice);
-int		ft_rrr(t_list **lst_a, t_list **lst_b);
-int		is_array_sorted(t_list *lst);
+typedef struct s_stats
+{
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
+	int	total_ops;
+	int	print_logs;
+}	t_stats;
+
+int	main(void);
+int	selection_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats);
+int	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats);
+int	ft_swap(t_list **lst, int lst_choice, t_stats *stats);
+int	ft_ss(t_list **lst_a, t_list **lst_b, t_stats *stats);
+int	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice, t_stats *stats);
+int	ft_r(t_list **lst, int lst_choice, t_stats *stats);
+int	ft_rr(t_list **lst_a, t_list **lst_b, t_stats *stats);
+int	ft_rrx(t_list **lst, int lst_choice, t_stats *stats);
+int	ft_rrr(t_list **lst_a, t_list **lst_b, t_stats *stats);
+int	is_array_sorted(t_list *lst);
 
 #endif

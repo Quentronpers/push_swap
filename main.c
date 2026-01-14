@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 09:16:59 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 13:41:26 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:35:31 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,15 @@ int	main(void)
 	int		i = 0;
 	t_list	*lst_a = NULL;
 	t_list	*lst_b = NULL;
-	int		fd = 1;
+	t_stats	*stats = NULL;
 
 	while (i < arraylength)
 	{
 		ft_lstadd_back(&lst_a, ft_lstnew((void *)tab[i]));
 		i++;
 	}
-	// i = selection_sort(&lst_a, &lst_b, arraylength);
-	i = radix_sort(&lst_a, &lst_b, arraylength);
+	// i = selection_sort(&lst_a, &lst_b, arraylength, stats);
+	i = radix_sort(&lst_a, &lst_b, arraylength, stats);
 	ft_printf("Number of operations : %d\n--\n", i);
 	i = -1;
 	while (++i < arraylength)
