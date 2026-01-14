@@ -6,13 +6,13 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:47:56 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 11:11:53 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 13:26:53 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	sort_three(t_list **lst)
+static int	sort_three(t_list **lst, int fd)
 {
 	ssize_t	a;
 	ssize_t	b;
@@ -24,11 +24,11 @@ static int	sort_three(t_list **lst)
 	b = (ssize_t)(*lst)->next->content;
 	c = (ssize_t)(*lst)->next->next->content;
 	if (a > b && a > c)
-		count += ft_r(lst, 0);
+		count += ft_r(lst, 0, fd);
 	else if (b > a && b > c)
-		count += ft_rrx(lst, 0);
+		count += ft_rrx(lst, 0, fd);
 	if ((ssize_t)(*lst)->content > (ssize_t)(*lst)->next->content)
-		count += ft_swap(lst, 0);
+		count += ft_swap(lst, 0, fd);
 	return (count);
 }
 
@@ -46,7 +46,7 @@ static ssize_t	get_min_value(t_list *lst)
 	return (min);
 }
 
-int	selection_sort(t_list **lst_a, t_list **lst_b, int size)
+int	selection_sort(t_list **lst_a, t_list **lst_b, int size, int fd)
 {
 	ssize_t	min;
 	int		count;
@@ -59,16 +59,16 @@ int	selection_sort(t_list **lst_a, t_list **lst_b, int size)
 	{
 		min = get_min_value(*lst_a);
 		if ((ssize_t)(*lst_a)->next->content == min)
-			count += ft_swap(lst_a, 0);
+			count += ft_swap(lst_a, 0, fd);
 		while ((ssize_t)(*lst_a)->content != min)
-			count += ft_r(lst_a, 0);
-		count += ft_p(lst_b, lst_a, 1);
+			count += ft_r(lst_a, 0, fd);
+		count += ft_p(lst_b, lst_a, 1, fd);
 	}
 	if (size == 3)
-		count += sort_three(lst_a);
+		count += sort_three(lst_a, fd);
 	else if (size == 2 && ((*lst_a)->content > (*lst_a)->next->content))
-		count += ft_swap(lst_a, 0);
+		count += ft_swap(lst_a, 0, fd);
 	while (*lst_b)
-		count += ft_p(lst_a, lst_b, 0);
+		count += ft_p(lst_a, lst_b, 0, fd);
 	return (count);
 }

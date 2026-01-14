@@ -6,13 +6,13 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:35:28 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/13 15:50:38 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 13:24:44 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_rr(t_list **lst_a, t_list **lst_b)
+int	ft_rr(t_list **lst_a, t_list **lst_b, int fd)
 {
 	t_list	*tmp;
 
@@ -27,11 +27,11 @@ int	ft_rr(t_list **lst_a, t_list **lst_b)
 	*lst_b = (*lst_b)->next;
 	tmp->next = NULL;
 	ft_lstadd_back(lst_b, tmp);
-	ft_putendl_fd("rr", 1);
+	ft_putendl_fd("rr", fd);
 	return (1);
 }
 
-int	ft_rrx(t_list **lst, int lst_choice)
+int	ft_rrx(t_list **lst, int lst_choice, int fd)
 {
 	t_list	*tmp;
 	t_list	*second_to_last;
@@ -45,13 +45,13 @@ int	ft_rrx(t_list **lst, int lst_choice)
 	second_to_last->next = NULL;
 	ft_lstadd_front(lst, tmp);
 	if (lst_choice == 0)
-		ft_putendl_fd("rra", 1);
+		ft_putendl_fd("rra", fd);
 	else if (lst_choice == 1)
-		ft_putendl_fd("rrb", 1);
+		ft_putendl_fd("rrb", fd);
 	return (1);
 }
 
-int	ft_rrr(t_list **lst_a, t_list **lst_b)
+int	ft_rrr(t_list **lst_a, t_list **lst_b, int fd)
 {
 	t_list	*tmp;
 	t_list	*second_to_last;
@@ -71,6 +71,6 @@ int	ft_rrr(t_list **lst_a, t_list **lst_b)
 		second_to_last = second_to_last->next;
 	second_to_last->next = NULL;
 	ft_lstadd_front(lst_b, tmp);
-	ft_putendl_fd("rrr", 1);
+	ft_putendl_fd("rrr", fd);
 	return (1);
 }
