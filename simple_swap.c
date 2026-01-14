@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:47:56 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/13 16:01:27 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 11:11:53 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,17 +32,6 @@ static int	sort_three(t_list **lst)
 	return (count);
 }
 
-static int	is_array_sorted(t_list *lst)
-{
-	while (lst && lst->next)
-	{
-		if ((ssize_t)lst->content > (ssize_t)lst->next->content)
-			return (0);
-		lst = lst->next;
-	}
-	return (1);
-}
-
 static ssize_t	get_min_value(t_list *lst)
 {
 	ssize_t	min;
@@ -57,14 +46,14 @@ static ssize_t	get_min_value(t_list *lst)
 	return (min);
 }
 
-int	simple_swap(t_list **lst_a, t_list **lst_b, int size)
+int	selection_sort(t_list **lst_a, t_list **lst_b, int size)
 {
 	ssize_t	min;
 	int		count;
 
 	size += 1;
 	count = 0;
-	if (!lst_a || !*lst_a || is_array_sorted(*lst_a))
+	if (!lst_a || !*lst_a || is_array_sorted(*lst_a) == 1)
 		return (0);
 	while (--size > 3)
 	{
