@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 14:28:59 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:56:48 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,30 +101,27 @@ static	int	index_table(t_list *lst, int size)
 	return (1);
 }
 
-int	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats)
+void	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats)
 {
-	int	count;
 	int	i;
 	int	tmp_size;
 
 	if (!lst_a || !*lst_a || is_array_sorted(*lst_a)
 		|| !index_table(*lst_a, size))
-		return (0);
+		return ;
 	i = 0;
-	count = 0;
 	while (is_array_sorted(*lst_a) == 0)
 	{
 		tmp_size = size + 1;
 		while (--tmp_size > 0)
 		{
 			if ((((int)(ssize_t)(*lst_a)->content >> i) & 1) == 0)
-				count += ft_p(lst_b, lst_a, 1, stats);
+				ft_p(lst_b, lst_a, 1, stats);
 			else
-				count += ft_r(lst_a, 0, stats);
+				ft_r(lst_a, 0, stats);
 		}
 		while (*lst_b)
-			count += ft_p(lst_a, lst_b, 0, stats);
+			ft_p(lst_a, lst_b, 0, stats);
 		i++;
 	}
-	return (count);
 }

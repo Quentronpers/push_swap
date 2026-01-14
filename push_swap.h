@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 14:30:38 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:55:14 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,16 +33,18 @@ typedef struct s_stats
 	int	print_logs;
 }	t_stats;
 
-int	main(void);
-int	selection_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats);
-int	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats);
-int	ft_swap(t_list **lst, int lst_choice, t_stats *stats);
-int	ft_ss(t_list **lst_a, t_list **lst_b, t_stats *stats);
-int	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice, t_stats *stats);
-int	ft_r(t_list **lst, int lst_choice, t_stats *stats);
-int	ft_rr(t_list **lst_a, t_list **lst_b, t_stats *stats);
-int	ft_rrx(t_list **lst, int lst_choice, t_stats *stats);
-int	ft_rrr(t_list **lst_a, t_list **lst_b, t_stats *stats);
-int	is_array_sorted(t_list *lst);
+int		main(void);
+void	selection_sort(t_list **lst_a, t_list **lst_b,
+			int size, t_stats *stats);
+void	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats);
+int		ft_swap(t_list **lst, int lst_choice, t_stats *stats);
+int		ft_ss(t_list **lst_a, t_list **lst_b, t_stats *stats);
+int		ft_p(t_list **lst_to, t_list **lst_from,
+			int lst_choice, t_stats *stats);
+int		ft_r(t_list **lst, int lst_choice, t_stats *stats);
+int		ft_rr(t_list **lst_a, t_list **lst_b, t_stats *stats);
+int		ft_rrx(t_list **lst, int lst_choice, t_stats *stats);
+int		ft_rrr(t_list **lst_a, t_list **lst_b, t_stats *stats);
+int		is_array_sorted(t_list *lst);
 
 #endif

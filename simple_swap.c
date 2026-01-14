@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:47:56 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 14:29:57 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:56:37 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,29 +46,26 @@ static ssize_t	get_min_value(t_list *lst)
 	return (min);
 }
 
-int	selection_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats)
+void	selection_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats)
 {
 	ssize_t	min;
-	int		count;
 
 	size += 1;
-	count = 0;
 	if (!lst_a || !*lst_a || is_array_sorted(*lst_a) == 1)
-		return (0);
+		return ;
 	while (--size > 3)
 	{
 		min = get_min_value(*lst_a);
 		if ((ssize_t)(*lst_a)->next->content == min)
-			count += ft_swap(lst_a, 0, stats);
+			ft_swap(lst_a, 0, stats);
 		while ((ssize_t)(*lst_a)->content != min)
-			count += ft_r(lst_a, 0, stats);
-		count += ft_p(lst_b, lst_a, 1, stats);
+			ft_r(lst_a, 0, stats);
+		ft_p(lst_b, lst_a, 1, stats);
 	}
 	if (size == 3)
-		count += sort_three(lst_a, stats);
+		sort_three(lst_a, stats);
 	else if (size == 2 && ((*lst_a)->content > (*lst_a)->next->content))
-		count += ft_swap(lst_a, 0, stats);
+		ft_swap(lst_a, 0, stats);
 	while (*lst_b)
-		count += ft_p(lst_a, lst_b, 0, stats);
-	return (count);
+		ft_p(lst_a, lst_b, 0, stats);
 }
