@@ -6,84 +6,101 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/13 19:03:10 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/14 17:39:00 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bordel.h"
+#include <stdbool.h>
 
 
 int	main (int argc, char **argv)
 {
-	int	i;
-	// int	size;
-	int flag;
-
-	i = 1;
-	printf("%c\n", argv[i][0]);
-	printf("%d\n", argc);
-	while (i < argc)
-	{
-		
-		printf("%c\n", argv[i][0]);
-		if ((argv[i][0] == '-' &&  argv[i][1] == '-') && (flag <=0 && flag >= 5)) //si flag est deja assigne a 1 truc entre 0 et 5 alors ignorer cette ligne car 2 args max 1 algo et 1 bench
-		{
-			if (!(flag >= 0 && flag < 5))
-				flag = ft_flag(argv[i]);
-			else
-				flag = 5;
-		}
-		if (argc <= 1)
-			return (printf("FD missing"));
-		if ((argv[i][0] >= '0' && argv[i][0] <= '9') || (argv[i][0] == '-' && (argv[i][1] >= '0' && argv[i][1] <= '9')))
-			lst_new[i-1] = ft_atoi(argv[i]);
-		else
-			return (printf("Bad flag or input"));
-		i++;
-		printf("boucle=%d\n", lst_new[i]);
-	}
-	// select_algo(stacka, size);
+	if (argc > 1)
+		testflag(argc, *argv);
+	else
+		stdin;
 	return (0);
 }
+
+int	parsing(int argc, char **argv)
+{
+}
+int	testflag(int argc, char **argv)
+{
+	int	i;
+	int	count;
+	int flag;
+	t_bordel bordel;
+	
+	i = 1;
+	flag = NO_FLAG;
+	count = 0;
+	bordel.simple = 0;
+	initflags(bordel);
+	printf("default=%d\n", bordel.simple);
+	while (i < argc)
+	{
+		printf("argv0=%c\n", argv[i][0]);
+		if ((argv[i][0] == '-' &&  argv[i][1] == '-') && count >= 0 && count <= 2)
+		{
+				count++;
+				flag = ft_flag(argv[i], &bordel);
+		}
+		printf("while=%d\n", bordel.simple);
+		if (count > 2)
+			return (printf("Too many flags\n"));
+		i++;	
+		printf("flag=%d\n", flag);
+	}
+}
+// select_algo(stacka, size);
 
 // int	select_algo( int *stack, int sz)
 // {
 	
 // 	int op;
-// 	if (flag == 0 || flag == 4)
+// 	if (flags == 2 || BENCH == true)
 // 	{
-// 		if (disorder(stack, sz) < 0.2 && flag == 1)
-// 			op = use_low;
-// 		if (disorder(stack, sz) >= 0.2 && disorder(stack, sz) < 0.5 && flag == 2)
-// 			op = use_medium;
-// 		if (disorder(stack, sz) >= 0.5 && flag == 3)
-// 			op = use_high;
+// 		if (disorder(stack, sz) < 0.2 && SIMPLE == true)
+// 			op = printf("Low");
+// 		if (disorder(stack, sz) >= 0.2 && disorder(stack, sz) < 0.5 && MEDIUM == true)
+// 			op = printf("Medium");
+// 		if (disorder(stack, sz) >= 0.5 && COMPLEX == true)
+// 			op = printf("High");
 // 		ft_printf("%d", op);
 // 	}
 // }
-
-int	ft_flag(char *flag)
+void	initflags(t_bordel init)
 {
-	int fg;
-	
+	init.no_flag = 0;
+	init.simple = 0;
+	init.medium = 0;
+	init.complex = 0;
+	init.adaptative = 0;
+	init.bench = 0;
+}
+int	ft_flag(char *flag, t_bordel *bordel)
+{
 	if (flag)
 	{
 		if (ft_strncmp(flag, "--simple", 8) == 0 && ft_strlen(flag) == 8)
-			fg = 1;
-		if ((ft_strncmp(flag, "--medium", 8) == 0 && ft_strlen(flag) == 8) && (fg != 1))
-			fg = 2;
-		if ((ft_strncmp(flag, "--complex", 9) == 0 && ft_strlen(flag) == 9) && (fg != 1 && fg != 2))
-			fg = 3;
-		if ((ft_strncmp(flag, "--adaptative", 12) == 0 && ft_strlen(flag) == 12) && (fg != 1 && fg != 2 && fg != 3))
-			fg = 4;
+		{	bordel->simple++;
+			return (SIMPLE);}
+		if (ft_strncmp(flag, "--medium", 8) == 0 && ft_strlen(flag) == 8)
+			return (MEDIUM);
+		if (ft_strncmp(flag, "--complex", 9) == 0 && ft_strlen(flag) == 9)
+			return (COMPLEX);
+		if (ft_strncmp(flag, "--adaptative", 12) == 0 && ft_strlen(flag) == 12)
+			return (ADAPTATIVE);
 		if (ft_strncmp(flag, "--bench", 7) == 0 && ft_strlen(flag) == 7)
-			fg += 5;
-		if (fg)
-			return (fg);
+			return (BENCH);
 	}
-	fg = 0;
-	return (fg);
+	return (NO_FLAG);
 }
+
+		// if ((argv[i][0] >= '0' && argv[i][0] <= '9') || (argv[i][0] == '-' && (argv[i][1] >= '0' && argv[i][1] <= '9')))
+		// 	lst_new[i-1] = ft_atoi(argv[i]);
 
 // double	compute_disorder(int *stacka, int size)
 // {
