@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 13:27:38 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 13:31:51 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,20 +129,3 @@ int	radix_sort(t_list **lst_a, t_list **lst_b, int size, int fd)
 	return (count);
 }
 
-
-// int main(void)
-// {
-// 	int nb = 11;
-// 	int i = 0;
-
-// 	while (i < 4)
-// 	{
-// 		//ft_printf("%d\n", nb);
-// 		if ((nb & 1) == 1)
-// 			ft_printf("1\n");
-// 		else
-// 			ft_printf("0\n");
-// 		nb = nb >> 1;
-// 		i++;
-// 	}
-// }
