@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 13:31:51 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 13:41:15 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ static	int	index_table(t_list *lst, int size)
 	return (1);
 }
 
-int	radix_sort(t_list **lst_a, t_list **lst_b, int size, int fd)
+int	radix_sort(t_list **lst_a, t_list **lst_b, int size)
 {
 	int	count;
 	int	i;
@@ -118,12 +118,12 @@ int	radix_sort(t_list **lst_a, t_list **lst_b, int size, int fd)
 		while (--tmp_size > 0)
 		{
 			if ((((int)(ssize_t)(*lst_a)->content >> i) & 1) == 0)
-				count += ft_p(lst_b, lst_a, 1, fd);
+				count += ft_p(lst_b, lst_a, 1);
 			else
-				count += ft_r(lst_a, 0, fd);
+				count += ft_r(lst_a, 0);
 		}
 		while (*lst_b)
-			count += ft_p(lst_a, lst_b, 0, fd);
+			count += ft_p(lst_a, lst_b, 0);
 		i++;
 	}
 	return (count);

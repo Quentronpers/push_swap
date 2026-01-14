@@ -6,13 +6,13 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:35:28 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 13:24:20 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/14 13:43:43 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	swap_stack(t_list **lst, int fd)
+static void	swap_stack(t_list **lst)
 {
 	t_list	*first;
 	t_list	*second;
@@ -26,19 +26,19 @@ static void	swap_stack(t_list **lst, int fd)
 	*lst = second;
 }
 
-int	ft_swap(t_list **lst, int lst_choice, int fd)
+int	ft_swap(t_list **lst, int lst_choice)
 {
 	if (!lst || !*lst || !(*lst)->next)
 		return (0);
-	swap_stack(lst, fd);
+	swap_stack(lst);
 	if (lst_choice == 0)
-		ft_putendl_fd("sa", fd);
+		ft_putendl_fd("sa", 1);
 	else if (lst_choice == 1)
-		ft_putendl_fd("sb", fd);
+		ft_putendl_fd("sb", 1);
 	return (1);
 }
 
-int	ft_ss(t_list **lst_a, t_list **lst_b, int fd)
+int	ft_ss(t_list **lst_a, t_list **lst_b)
 {
 	int	swapped_a;
 	int	swapped_b;
@@ -47,20 +47,20 @@ int	ft_ss(t_list **lst_a, t_list **lst_b, int fd)
 	swapped_b = 0;
 	if (lst_a && *lst_a && (*lst_a)->next)
 	{
-		swap_stack(lst_a, fd);
+		swap_stack(lst_a);
 		swapped_a = 1;
 	}
 	if (lst_b && *lst_b && (*lst_b)->next)
 	{
-		swap_stack(lst_b, fd);
+		swap_stack(lst_b);
 		swapped_b = 1;
 	}
 	if (swapped_a || swapped_b)
-		ft_putendl_fd("ss", fd);
+		ft_putendl_fd("ss", 1);
 	return (1);
 }
 
-int	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice, int fd)
+int	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice)
 {
 	t_list	*tmp;
 
@@ -71,13 +71,13 @@ int	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice, int fd)
 	tmp->next = NULL;
 	ft_lstadd_front(lst_to, tmp);
 	if (lst_choice == 0)
-		ft_putendl_fd("pa", fd);
+		ft_putendl_fd("pa", 1);
 	else if (lst_choice == 1)
-		ft_putendl_fd("pb", fd);
+		ft_putendl_fd("pb", 1);
 	return (1);
 }
 
-int	ft_r(t_list **lst, int lst_choice, int fd)
+int	ft_r(t_list **lst, int lst_choice)
 {
 	t_list	*tmp;
 
@@ -88,9 +88,9 @@ int	ft_r(t_list **lst, int lst_choice, int fd)
 	tmp->next = NULL;
 	ft_lstadd_back(lst, tmp);
 	if (lst_choice == 0)
-		ft_putendl_fd("ra", fd);
+		ft_putendl_fd("ra", 1);
 	else if (lst_choice == 1)
-		ft_putendl_fd("rb", fd);
+		ft_putendl_fd("rb", 1);
 	return (1);
 }
 
