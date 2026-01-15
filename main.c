@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/05 09:16:59 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 15:05:54 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/15 11:06:09 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,13 @@ int	main(void)
 	}
 	// selection_sort(&lst_a, &lst_b, arraylength, stats);
 	radix_sort(&lst_a, &lst_b, arraylength, stats);
-	ft_printf("Number of operations : %d\n--\n", stats->total_ops);
+	print_benchmark(stats);
 	i = -1;
-	while (++i < arraylength)
-	{
-		ft_printf("%d, ", lst_a->content);
-		lst_a = lst_a->next;
-	}
+	// while (++i < arraylength)
+	// {
+	// 	ft_printf("%d, ", lst_a->content);
+	// 	lst_a = lst_a->next;
+	// }
+	ft_lstclear(&lst_a, NULL);
 	return (0);
 }

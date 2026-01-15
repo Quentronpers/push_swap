@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 14:55:14 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/15 10:58:34 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,19 +18,22 @@
 
 typedef struct s_stats
 {
-	int	sa;
-	int	sb;
-	int	ss;
-	int	pa;
-	int	pb;
-	int	ra;
-	int	rb;
-	int	rr;
-	int	rra;
-	int	rrb;
-	int	rrr;
-	int	total_ops;
-	int	print_logs;
+	int		sa;
+	int		sb;
+	int		ss;
+	int		pa;
+	int		pb;
+	int		ra;
+	int		rb;
+	int		rr;
+	int		rra;
+	int		rrb;
+	int		rrr;
+	float	disorder;
+	char	*strategy;
+	char	*complexity;
+	int		total_ops;
+	int		print_logs;
 }	t_stats;
 
 int		main(void);
@@ -46,5 +49,6 @@ int		ft_rr(t_list **lst_a, t_list **lst_b, t_stats *stats);
 int		ft_rrx(t_list **lst, int lst_choice, t_stats *stats);
 int		ft_rrr(t_list **lst_a, t_list **lst_b, t_stats *stats);
 int		is_array_sorted(t_list *lst);
+void	print_benchmark(t_stats *stats);
 
 #endif

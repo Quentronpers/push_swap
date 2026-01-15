@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:47:56 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 14:56:37 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/15 10:57:20 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,8 @@ void	selection_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats)
 	size += 1;
 	if (!lst_a || !*lst_a || is_array_sorted(*lst_a) == 1)
 		return ;
+	stats->strategy = "Simple";
+	stats->complexity = "O(n^2)";
 	while (--size > 3)
 	{
 		min = get_min_value(*lst_a);

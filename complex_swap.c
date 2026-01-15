@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 14:56:48 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/15 10:56:30 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,6 @@ static	int	index_table(t_list *lst, int size)
 	int		i;
 	t_list	*tmp;
 
-	size = ft_lstsize(lst);
 	i = 0;
 	tmp = lst;
 	tab = malloc(sizeof(int) * size);
@@ -109,6 +108,8 @@ void	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats)
 	if (!lst_a || !*lst_a || is_array_sorted(*lst_a)
 		|| !index_table(*lst_a, size))
 		return ;
+	stats->strategy = "Complex";
+	stats->complexity = "O(n log n)";
 	i = 0;
 	while (is_array_sorted(*lst_a) == 0)
 	{
