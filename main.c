@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 11:42:48 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/15 12:00:39 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/15 13:46:38 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,41 +14,36 @@
 
 int	main(int argc, char **argv)
 {
-	int index;
-	t_flagtype type;
-	t_flagtype *count;
-	
+	t_flagtype	type;
+	t_flagtype	*count;
+
 	count = &type;
 	ft_bzero(count, sizeof(t_flagtype));
-	index = 0;
 	if (argc <= 1)
 		return (ft_printf("Error\n"));
-	index = ft_testflag(argc, *argv, count);
-	if (ft_parsing(index, *argv, count) == 1)
+	if (ft_parsing(1, *argv, count, lst_a) == 1)
 		return (ft_printf("Error\n"));
-	select_algo(lst_a, count);
+	ft_select_algo(lst_a, count);
 	return (0);
 }
 
-int	select_algo( int *stack, t_flagtype *count)
-{	
-	t_stats bench;
-	t_stats *stats;
-	
+int	ft_select_algo( int *stck, t_flagtype *count)
+{
+	t_stats	bench;
+	t_stats	*stats;
+
 	stats = &bench;
 	ft_bzero(stats, sizeof(t_stats));
 	if (count->nbofflags == 2)
 	{
-		if (disorder(stack, count->sizeofstack) < 0.2 || SIMPLE == true)
-			selection_sort(lst_a, lst_b, count->sizeofstack, stats);
-		if ((disorder(stack, count->sizeofstack) >= 0.2 && disorder(stack, count->sizeofstack) < 0.5) || MEDIUM == true)
-			Medium(lst_a, lst_b, count->sizeofstack, stats);
-		if (disorder(stack, count->sizeofstack) >= 0.5 || COMPLEX == true)
-			radix_sort(lst_a, lst_b, count->sizeofstack, stats);
+		if (disorder(stck, count->szstk) < 0.2 || count->simple == true)
+			selection_sort(lst_a, lst_b, count->szstk, stats);
+		if ((disorder(stck, count->szstk) >= 0.2
+				&& disorder(stck, count->szstk) < 0.5) || count->medium == true)
+			Medium(lst_a, lst_b, count->szstk, stats);
+		if (disorder(stck, count->szstk) >= 0.5 || count->complex == true)
+			radix_sort(lst_a, lst_b, count->szstk, stats);
 		if (count->bench == 1)
 			print_benchmark(stats);
 	}
 }
-
-//   /!\/!\/!\/!\/!\/!\/!\ LST_SIZE POUR DISORDER /!\/!\/!\/!\/!\/!\/!\
-
