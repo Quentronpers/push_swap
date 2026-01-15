@@ -6,18 +6,18 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 09:01:41 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/15 09:45:42 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/15 11:36:31 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "bordel.h"
+#include "parsing.h"
 #include <stdbool.h>
 
-int	testflag(int argc, char **argv, t_flagtype *count)
+int	ft_testflag(int argc, char **argv, t_flagtype *count)
 {
 	int	i;
 
-	i = 0;
+	i = 1;
 	while (i < argc)
 	{
 		if (argv[i][0] == '-' &&  argv[i][1] == '-')
@@ -31,24 +31,7 @@ int	testflag(int argc, char **argv, t_flagtype *count)
 	return (i);
 }
 
-int	select_algo( int *stack, int sz)
-{	
-	int op;
-	t_flagtype *check;
 
-	check = 1; /// oublie pas de modifier ca !!!
-	
-	if (check->nbofflags == 2)
-	{
-		if (disorder(stack, sz) < 0.2 || SIMPLE == true)
-		op = printf("Low");
-		if ((disorder(stack, sz) >= 0.2 && disorder(stack, sz) < 0.5) || MEDIUM == true)
-		op = printf("Medium");
-		if (disorder(stack, sz) >= 0.5 || COMPLEX == true)
-		op = printf("High");
-		ft_printf("%d", op);
-	}
-}
 
 int	ft_flag(char *flag, t_flagtype *count)
 {
