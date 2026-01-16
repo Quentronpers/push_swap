@@ -6,15 +6,15 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/15 10:58:34 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/16 09:06:32 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "include/libft.h"
-# include "include/ft_printf.h"
+# include "include_qd/libft.h"
+# include "include_qd/ft_printf.h"
 
 typedef struct s_stats
 {
