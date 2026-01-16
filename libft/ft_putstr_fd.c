@@ -3,26 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/13 11:24:03 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/17 10:21:23 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/16 10:07:02 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_putstr_fd(char *s, int fd)
+int	ft_putstr_fd(char *s, int fd)
 {
-	int	i;
-
-	i = 0;
 	if (s)
-	{
-		while (s[i])
-			i++;
-		write(fd, s, i);
-	}
+		return (write(fd, s, ft_strlen(s)));
+	return (write(fd, "(null)", 6));
 }
 /*
 int	main(void)

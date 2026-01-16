@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/16 09:29:06 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/16 10:16:36 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,13 @@ int	ft_parsing(size_t index, char **argv, t_flagtype *count, int **lst_a)
 		{
 			stack = ft_split(argv[index], ' ');
 			while (stack[j])
-				lst_addback(&lst_a, lst_new(ft_atoi(stack[j++])));
+				ft_lstadd_back(&lst_a, ft_lstnew((void *)ft_atoi((stack[j++]))));
 		}
 		if (ft_scan(argv[index], count) == 0)
-			lst_addback(&lst_a, lst_new(ft_atoi(argv[index])));
+			ft_lstadd_back(&lst_a, ft_lstnew((void *)ft_atoi(argv[index])));
 		index++;
 	}
-	count->szstk = lst_size(lst_a);
+	count->szstk = ft_lstsize(lst_a);
 	j = 0;
 	while (stack && *stack)
 		free(stack[j++]);
