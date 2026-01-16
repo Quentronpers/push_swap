@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/16 09:38:46 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/16 10:47:46 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,9 @@ typedef struct s_flagtype
 
 void	ft_flag(char *flag, t_flagtype *count);
 int		ft_testflag(char *argv, t_flagtype *count);
-int		ft_parsing(size_t index, char **argv, t_flagtype *count, int **lst_a);
+int		ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls);
 size_t	ft_scan(char *c, t_flagtype *count);
-int		ft_select_algo( int *stck, t_flagtype *count);
+void	ft_select_algo(t_flagtype *count, t_list **lst_a);
 void	selection_sort(t_list **lst_a, t_list **lst_b,
 			int size, t_stats *stats);
 void	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats);
@@ -67,5 +67,7 @@ int		ft_rrx(t_list **lst, int lst_choice, t_stats *stats);
 int		ft_rrr(t_list **lst_a, t_list **lst_b, t_stats *stats);
 int		is_array_sorted(t_list *lst);
 void	print_benchmark(t_stats *stats);
+double	disorder(t_list *lst_a);
+void	bucket_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats);
 
 #endif

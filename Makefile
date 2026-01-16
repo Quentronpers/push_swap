@@ -15,7 +15,7 @@ SRC = parsing.c\
 	complex_swap.c\
 	disorder_calculator.c\
 	simple_swap.c\
-	sorted_array.C\
+	sorted_array.c\
 	sorting_rules_1.c\
 	sorting_rules_2.c\
 	main.c
@@ -27,9 +27,6 @@ NAME = push_swap
 all: $(NAME) 
 	
 $(NAME) : ${OBJ}
-	
-# 	cp $(LIB) $(NAME)
-# 	ar -rcs$(NAME) $(OBJ)
 
 %.o: %.c $(INC)
 	$(MAKE) bonus -C $(LIBFT_DIR)
@@ -37,12 +34,10 @@ $(NAME) : ${OBJ}
 	$(CC) $(CC_FLAGS) -c $< -o $@
 
 clean:
-	$(RM) -rf $(OBJ)
-	$(MAKE) clean -C 
+	$(RM) -rf $(OBJ) 
 
 fclean: clean
 	$(RM) -rf $(NAME) $(DEP)
-	$(MAKE) clean -C
 
 re: fclean all
 

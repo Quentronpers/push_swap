@@ -6,33 +6,34 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/16 10:16:36 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/16 10:36:39 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_parsing(size_t index, char **argv, t_flagtype *count, int **lst_a)
+int	ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls)
 {
 	size_t	j;
 	char	**stack;
 
-	while (argv[index])
+	while (argv[i])
 	{
 		j = 0;
-		if (ft_scan(argv[index], count) == 1)
+		if (ft_scan(argv[i], count) == 1)
 			return (1);
-		if (ft_scan(argv[index], count) == 2)
+		if (ft_scan(argv[i], count) == 2)
 		{
-			stack = ft_split(argv[index], ' ');
+			stack = ft_split(argv[i], ' ');
 			while (stack[j])
-				ft_lstadd_back(&lst_a, ft_lstnew((void *)ft_atoi((stack[j++]))));
+				ft_lstadd_back(ls,
+					ft_lstnew((void *)(ssize_t)ft_atoi((stack[j++]))));
 		}
-		if (ft_scan(argv[index], count) == 0)
-			ft_lstadd_back(&lst_a, ft_lstnew((void *)ft_atoi(argv[index])));
-		index++;
+		if (ft_scan(argv[i], count) == 0)
+			ft_lstadd_back(ls, ft_lstnew((void *)(ssize_t)ft_atoi(argv[i])));
+		i++;
 	}
-	count->szstk = ft_lstsize(lst_a);
+	count->szstk = ft_lstsize(*ls);
 	j = 0;
 	while (stack && *stack)
 		free(stack[j++]);

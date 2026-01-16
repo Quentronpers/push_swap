@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   benchmark.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 10:09:43 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/15 11:06:28 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/16 10:38:10 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,6 @@ static	void	print_disorder_total(t_stats *stats)
 
 void	print_benchmark(t_stats *stats)
 {
-	float	disorder;
-
 	if (!stats)
 		return ;
 	ft_putendl_fd("\n=== BENCHMARK ===\n", 2);
