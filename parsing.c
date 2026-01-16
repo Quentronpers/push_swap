@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/16 15:54:22 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/16 16:10:20 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,11 @@ size_t	ft_scan(char *c, t_flagtype *count)
 	if ((c[i] >= '0' && c[i] <= '9') || (c[i] == '-' && c[i + 1] != '-'))
 	{
 		i++;
-		while (c[i++])
+		while (c[i])
 		{
 			if (ft_isdigit(c[i]) == 0 && c[i] != ' ')
 				return (1);
-			if (c[i] == ' ')
+			if (c[i++] == ' ')
 				space = 2;
 		}
 		if (space != 2)
