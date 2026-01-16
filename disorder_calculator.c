@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   disorder_calculator.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 13:42:12 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/16 10:38:34 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/16 11:36:12 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-double	disorder(t_list *lst_a)
+double	disorder(t_list *lst_a, t_stats *stats)
 {
 	t_list	*i;
 	t_list	*j;
@@ -38,5 +38,5 @@ double	disorder(t_list *lst_a)
 	}
 	if (total_pairs == 0)
 		return (0.0);
-	return (mistakes / total_pairs);
+	return (stats->disorder = mistakes / total_pairs);
 }

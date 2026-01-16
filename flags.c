@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   flags.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 09:01:41 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/16 10:37:24 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/16 12:29:17 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ int	ft_testflag(char *argv, t_flagtype *count)
 	{
 		if (argv[i] == '-' && argv[i + 1] == '-')
 			ft_flag(argv, count);
-		if (count->nbofflags != 1)
+		if (count->nbofflags > 1)
 			return (ft_printf("Too many flags\n"));
-		if (count->bench != 1)
+		if (count->bench > 1)
 			return (ft_printf("Error bench flag\n"));
 		i++;
 	}

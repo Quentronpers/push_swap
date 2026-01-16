@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/16 10:47:46 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/16 11:44:25 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ typedef struct s_stats
 	int		rra;
 	int		rrb;
 	int		rrr;
-	float	disorder;
+	double	disorder;
 	char	*strategy;
 	char	*complexity;
 	int		total_ops;
@@ -67,7 +67,7 @@ int		ft_rrx(t_list **lst, int lst_choice, t_stats *stats);
 int		ft_rrr(t_list **lst_a, t_list **lst_b, t_stats *stats);
 int		is_array_sorted(t_list *lst);
 void	print_benchmark(t_stats *stats);
-double	disorder(t_list *lst_a);
+double	disorder(t_list *lst_a, t_stats *stats);
 void	bucket_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/16 10:36:39 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/16 12:22:12 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls)
 	}
 	count->szstk = ft_lstsize(*ls);
 	j = 0;
-	while (stack && *stack)
+	while (stack[j])
 		free(stack[j++]);
 	free(stack);
 	return (0);
@@ -55,7 +55,7 @@ size_t	ft_scan(char *c, t_flagtype *count)
 		i++;
 		while (c[i])
 		{
-			if (ft_isdigit(c[i]) == 0 || c[i] != ' ')
+			if (ft_isdigit(c[i]) == 0 && c[i] != ' ')
 				return (1);
 			if (c[i] == ' ')
 				space = 2;
