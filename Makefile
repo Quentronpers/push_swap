@@ -33,7 +33,7 @@ clean:
 	@make clean -C $(LIB)
 
 fclean: clean
-	$(RM) -rf $(NAME) $(DEP) a.out
+	$(RM) -rf $(NAME) $(DEP)
 	@make clean -C $(LIB)
 
 re: fclean all
