@@ -6,11 +6,11 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/15 13:46:55 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/16 09:29:06 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "push_swap.h"
 
 int	ft_parsing(size_t index, char **argv, t_flagtype *count, int **lst_a)
 {

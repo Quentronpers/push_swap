@@ -6,12 +6,11 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 09:01:41 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/15 13:40:33 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/16 09:29:22 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
-#include <stdbool.h>
+#include "push_swap.h"
 
 int	ft_testflag(char *argv, t_flagtype *count)
 {

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/16 09:06:32 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/16 09:28:49 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "include_qd/libft.h"
 # include "include_qd/ft_printf.h"
+# include <stdbool.h>
 
 typedef struct s_stats
 {
@@ -36,7 +37,23 @@ typedef struct s_stats
 	int		print_logs;
 }	t_stats;
 
-int		main(void);
+typedef struct s_flagtype
+{
+	size_t	no_flag;
+	size_t	simple;
+	size_t	medium;
+	size_t	complex;
+	size_t	adaptative;
+	size_t	bench;
+	size_t	nbofflags;
+	size_t	szstk;
+}				t_flagtype;
+
+void	ft_flag(char *flag, t_flagtype *count);
+int		ft_testflag(char *argv, t_flagtype *count);
+int		ft_parsing(size_t index, char **argv, t_flagtype *count, int **lst_a);
+size_t	ft_scan(char *c, t_flagtype *count);
+int		ft_select_algo( int *stck, t_flagtype *count);
 void	selection_sort(t_list **lst_a, t_list **lst_b,
 			int size, t_stats *stats);
 void	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats);
