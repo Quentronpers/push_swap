@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/16 11:44:25 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/16 15:16:29 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ typedef struct s_flagtype
 	size_t	szstk;
 }				t_flagtype;
 
-void	ft_flag(char *flag, t_flagtype *count);
+int		ft_flag(char *flag, t_flagtype *count);
 int		ft_testflag(char *argv, t_flagtype *count);
 int		ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls);
 size_t	ft_scan(char *c, t_flagtype *count);

@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 09:01:41 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/16 12:29:17 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/16 15:20:34 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,35 +16,41 @@ int	ft_testflag(char *argv, t_flagtype *count)
 {
 	int	i;
 
-	i = 1;
-	while (argv[i])
+	i = 0;
+	if (argv[i] == '-' && argv[i + 1] == '-')
 	{
-		if (argv[i] == '-' && argv[i + 1] == '-')
-			ft_flag(argv, count);
+		if (ft_flag(argv, count) == 1)
+			return (1);
 		if (count->nbofflags > 1)
-			return (ft_printf("Too many flags\n"));
+			return (1);
 		if (count->bench > 1)
-			return (ft_printf("Error bench flag\n"));
-		i++;
+			return (1);
 	}
-	return (0);
+	else
+		return (0);
+	i++;
+	return (3);
 }
 
-void	ft_flag(char *flag, t_flagtype *count)
+int	ft_flag(char *flag, t_flagtype *count)
 {
 	if (flag)
 	{
 		if (ft_strncmp(flag, "--simple", 8) == 0 && ft_strlen(flag) == 8)
 			count->simple++;
-		if (ft_strncmp(flag, "--medium", 8) == 0 && ft_strlen(flag) == 8)
+		else if (ft_strncmp(flag, "--medium", 8) == 0 && ft_strlen(flag) == 8)
 			count->medium++;
-		if (ft_strncmp(flag, "--complex", 9) == 0 && ft_strlen(flag) == 9)
+		else if (ft_strncmp(flag, "--complex", 9) == 0 && ft_strlen(flag) == 9)
 			count->complex++;
-		if (ft_strncmp(flag, "--adaptative", 12) == 0 && ft_strlen(flag) == 12)
+		else if (ft_strncmp(flag, "--adaptative", 12)
+			== 0 && ft_strlen(flag) == 12)
 			count->adaptative++;
-		if (ft_strncmp(flag, "--bench", 7) == 0 && ft_strlen(flag) == 7)
+		else if (ft_strncmp(flag, "--bench", 7) == 0 && ft_strlen(flag) == 7)
 			count->bench++;
+		else
+			return (1);
 		count->nbofflags = count->simple + count->medium + count->complex
 			+ count->adaptative;
 	}
+	return (0);
 }
