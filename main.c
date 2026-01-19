@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 11:42:48 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/19 11:24:32 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/19 13:11:18 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	main(int argc, char **argv)
 	ft_bzero(&count, sizeof(t_flagtype));
 	ft_bzero(&stats, sizeof(t_stats));
 	if (argc <= 1)
-		return (ft_printf("Error\n"));
+		return (0);
 	if (ft_parsing(1, argv, &count, &lst_a) == 1)
 		return (ft_printf("Error\n"));
 	disorder(lst_a, &stats);

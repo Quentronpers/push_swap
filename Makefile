@@ -26,7 +26,7 @@ all: $(NAME)
 $(NAME): $(OBJ) $(LIBFT) $(PRINTF)
 	$(CC) $(CC_FLAGS) $(OBJ) $(LIBFT) $(PRINTF) -o $(NAME)
 
-%.o: %.c
+%.o: %.c 
 	$(CC) $(CC_FLAGS) $(INCLUDES) -c $< -o $@
 
 $(LIBFT):

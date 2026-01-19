@@ -6,13 +6,13 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 14:49:00 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/14 10:14:30 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/19 13:41:03 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_atoi(const char *nptr)
+long long	ft_atoi(const char *nptr)
 {
 	int			i;
 	long long	res;
@@ -39,9 +39,9 @@ int	ft_atoi(const char *nptr)
 	}
 	return (res * sign);
 }
-/*
-int	main(void)
-{
-	printf("%d", ft_atoi("1542"));
-	return (0);
-}*/
+
+// int	main(void)
+// {
+// 	printf("%lld", ft_atoi("-2147483650"));
+// 	return (0);
+// }
