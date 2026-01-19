@@ -29,11 +29,13 @@ $(NAME): $(OBJ) $(LIBFT) $(PRINTF)
 %.o: %.c 
 	$(CC) $(CC_FLAGS) $(INCLUDES) -c $< -o $@
 
-$(LIBFT):
+$(LIBFT): force
 	$(MAKE) bonus -C $(LIBFT_DIR)
 
-$(PRINTF):
+$(PRINTF): force
 	$(MAKE) -C $(PRINTF_LIB)
+	
+force :
 
 clean:
 	rm -rf $(OBJ) $(DEP)
