@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/16 16:10:20 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/19 11:46:01 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,27 +54,39 @@ size_t	ft_scan(char *c, t_flagtype *count)
 	return (space);
 }
 
-int	ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls)
+static	int	parsing_utils(char	**stack, char *argv, t_list **ls)
 {
 	size_t	j;
+
+	j = 0;
+	stack = ft_split(argv, ' ');
+	if (!stack)
+		return (1);
+	while (stack[j])
+		if (ft_lstadd_back(ls,
+				ft_lstnew((void *)(ssize_t)ft_atoi((stack[j++])))) == 1)
+			return (1);
+	return (0);
+}
+
+int	ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls)
+{
 	char	**stack;
 	int		scan;
 
+	stack = NULL;
 	while (argv[i])
 	{
 		scan = ft_scan(argv[i], count);
-		j = 0;
 		if (scan == 1)
 			return (1);
 		if (scan == 2)
-		{
-			stack = ft_split(argv[i], ' ');
-			while (stack[j])
-				ft_lstadd_back(ls,
-					ft_lstnew((void *)(ssize_t)ft_atoi((stack[j++]))));
-		}
+			if (parsing_utils(stack, argv[i], ls) == 1)
+				return (1);
 		if (scan == 0)
-			ft_lstadd_back(ls, ft_lstnew((void *)(ssize_t)ft_atoi(argv[i])));
+			if (ft_lstadd_back(ls,
+					ft_lstnew((void *)(ssize_t)ft_atoi(argv[i]))) == 1)
+				return (1);
 		i++;
 	}
 	count->szstk = ft_lstsize(*ls);

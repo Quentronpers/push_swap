@@ -3,19 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstadd_back_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 11:33:19 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/18 10:59:03 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/19 11:29:24 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_lstadd_back(t_list **lst, t_list *new)
+int	ft_lstadd_back(t_list **lst, t_list *new)
 {
 	t_list	*last_node;
 
+	if (!new)
+		return (1);
 	if (*lst && lst)
 	{
 		last_node = ft_lstlast(*lst);
@@ -23,6 +25,7 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	}
 	else
 		*lst = new;
+	return (0);
 }
 /*
 int	main(void)

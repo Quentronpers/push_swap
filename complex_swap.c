@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/15 12:01:22 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/19 09:58:07 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static int	run_pass(int *tab, int i, int limit, int step)
 	int	swapped;
 
 	swapped = 0;
-	while (i != limit)
+	while ((step > 0 && i < limit) || (step < 0 && i > limit))
 	{
 		if (tab[i] > tab[i + 1])
 		{

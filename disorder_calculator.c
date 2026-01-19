@@ -6,23 +6,17 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 13:42:12 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/16 11:36:12 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/19 11:23:49 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-double	disorder(t_list *lst_a, t_stats *stats)
+static	double	loop_and_double(t_list	*i, double	*mistakes)
 {
-	t_list	*i;
-	t_list	*j;
-	double	mistakes;
 	double	total_pairs;
+	t_list	*j;
 
-	if (!lst_a)
-		return (0.0);
-	i = lst_a;
-	mistakes = 0;
 	total_pairs = 0;
 	while (i)
 	{
@@ -31,12 +25,31 @@ double	disorder(t_list *lst_a, t_stats *stats)
 		{
 			total_pairs++;
 			if ((int)(ssize_t)i->content > (int)(ssize_t)j->content)
-				mistakes++;
+				(*mistakes)++;
+			if ((int)(ssize_t)i->content == (int)(ssize_t)j->content)
+				return (-1);
 			j = j->next;
 		}
 		i = i->next;
 	}
+	return (total_pairs);
+}
+
+void	disorder(t_list *lst_a, t_stats *stats)
+{
+	t_list	*i;
+	double	mistakes;
+	double	total_pairs;
+
+	if (!lst_a)
+		stats->disorder = 0.0;
+	i = lst_a;
+	mistakes = 0;
+	total_pairs = loop_and_double(i, &mistakes);
 	if (total_pairs == 0)
-		return (0.0);
-	return (stats->disorder = mistakes / total_pairs);
+		stats->disorder = 0.0;
+	if (total_pairs == -1)
+		stats->disorder = -1.0;
+	else
+		stats->disorder = mistakes / total_pairs;
 }
