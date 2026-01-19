@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/19 13:37:14 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/19 16:10:53 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,8 @@ int	parsing_utils(char	**stack, char *argv, t_list **ls)
 			return (1);
 		j++;
 	}
+	ft_free(stack);
+	stack = NULL;
 	return (0);
 }
 
@@ -101,7 +103,6 @@ int	ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls)
 		i++;
 	}
 	count->szstk = ft_lstsize(*ls);
-	ft_free(stack);
 	return (0);
 }
 
