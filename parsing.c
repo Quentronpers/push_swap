@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/19 16:10:53 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/19 17:21:06 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,11 @@ int	parsing_utils(char	**stack, char *argv, t_list **ls)
 	j = 0;
 	stack = ft_split(argv, ' ');
 	if (!stack)
+	{
+		ft_free(stack);
+		stack = NULL;
 		return (1);
+	}
 	while (stack[j])
 	{
 		res = ft_atoi(stack[j]);
