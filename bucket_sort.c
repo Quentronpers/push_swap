@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bucket_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 09:06:24 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/20 09:20:19 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/20 13:16:25 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static int	ft_whereis(t_list *lst_b, int value)
 {
-	int pos;
+	int	pos;
 
 	pos = 0;
 	while (lst_b)
@@ -23,7 +23,6 @@ static int	ft_whereis(t_list *lst_b, int value)
 			return (pos);
 		pos++;
 		lst_b = lst_b->next;
-
 	}
 	return (-1);
 }
@@ -33,7 +32,7 @@ static void	stack_a(t_list **lst_a, t_list **lst_b, t_stats *stats)
 	int	sz_stack_b;
 	int	value;
 	int	target;
-	
+
 	sz_stack_b = ft_lstsize(*lst_b);
 	while (sz_stack_b > 0)
 	{
@@ -58,7 +57,7 @@ static void	stack_b(t_list **a, t_list **b, int bucket, t_stats *s)
 {
 	int	i;
 	int	val;
-	
+
 	i = 0;
 	while (*a)
 	{
@@ -75,14 +74,15 @@ static void	stack_b(t_list **a, t_list **b, int bucket, t_stats *s)
 			i++;
 		}
 		else
-		ft_r(a, 0, s);
+			ft_r(a, 0, s);
 	}
 }
 
-int	bucket_sort(t_list **lst_a, t_list **lst_b, t_flagtype *count, t_stats *stats)
+int	bucket_sort(t_list **lst_a, t_list **lst_b,
+		t_flagtype *count, t_stats *stats)
 {
 	int	bucket_size;
-	
+
 	if (!lst_a || !*lst_a || is_array_sorted(*lst_a)
 		|| index_table(*lst_a, count->szstk) == 1)
 		return (1);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/20 11:22:59 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/20 13:16:08 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,4 +108,3 @@ int	ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls)
 	count->szstk = ft_lstsize(*ls);
 	return (0);
 }
-
