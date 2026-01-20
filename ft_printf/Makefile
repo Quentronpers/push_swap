@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
+#    By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/12 09:39:22 by qdecross          #+#    #+#              #
-#    Updated: 2025/12/01 10:25:35 by qdecross         ###   ########.fr        #
+#    Updated: 2026/01/20 18:34:35 by ldemaill         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,7 +26,7 @@ SRC = ft_printf.c \
 	ft_itoa_base_us.c \
 	
 
-OBJS = $(SRC:.c=.o)
+OBJS = $(SRC:%.c=obj/%.o)
 
 all: $(NAME)
 
@@ -41,7 +41,8 @@ fclean: clean
 
 re: fclean all
 
-%.o: %.c ft_printf.h
+obj/%.o: %.c ft_printf.h
+	@mkdir -p obj
 	$(CC) $(CFLAGS) -c $< -o $@
 
 .PHONY : all clean fclean re

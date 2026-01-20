@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
+#    By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/12 09:39:22 by qdecross          #+#    #+#              #
-#    Updated: 2026/01/19 15:13:35 by qdecross         ###   ########.fr        #
+#    Updated: 2026/01/20 18:30:39 by ldemaill         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -49,7 +49,7 @@ SRC = ft_atoi.c \
 	ft_putendl_fd.c \
 	ft_putnbr_fd.c
 
-OBJS = $(SRC:.c=.o)
+OBJS = $(SRC:%.c=obj/%.o)
 
 BONUS = ft_lstnew_bonus.c \
 	ft_lstadd_front_bonus.c \
@@ -61,7 +61,7 @@ BONUS = ft_lstnew_bonus.c \
 	ft_lstiter_bonus.c \
 	ft_lstmap_bonus.c
 
-BONUS_OBJS = $(BONUS:.c=.o)
+BONUS_OBJS = $(BONUS:%.c=obj/%.o)
 
 all: $(NAME)
 
@@ -69,14 +69,15 @@ $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
 clean:
-	rm -rf $(OBJS) $(BONUS_OBJS) .bonus
+	rm -rf $(OBJS) $(BONUS_OBJS) .bonus obj
 
 fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
 
-%.o: %.c libft.h
+obj/%.o: %.c libft.h
+	@mkdir -p obj
 	$(CC) $(CFLAGS) -c $< -o $@
 
 bonus: .bonus

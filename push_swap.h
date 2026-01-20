@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/20 12:59:33 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/20 17:21:56 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,22 +25,22 @@
 
 typedef struct s_stats
 {
-	int		sa;
-	int		sb;
-	int		ss;
-	int		pa;
-	int		pb;
-	int		ra;
-	int		rb;
-	int		rr;
-	int		rra;
-	int		rrb;
-	int		rrr;
+	size_t		sa;
+	size_t		sb;
+	size_t		ss;
+	size_t		pa;
+	size_t		pb;
+	size_t		ra;
+	size_t		rb;
+	size_t		rr;
+	size_t		rra;
+	size_t		rrb;
+	size_t		rrr;
 	double	disorder;
 	char	*strategy;
 	char	*complexity;
-	int		total_ops;
-	int		print_logs;
+	size_t		total_ops;
+	size_t		print_logs;
 }	t_stats;
 
 typedef struct s_flagtype
@@ -53,6 +53,7 @@ typedef struct s_flagtype
 	size_t	bench;
 	size_t	nbofflags;
 	size_t	szstk;
+	size_t	error;
 }				t_flagtype;
 
 int		ft_flag(char *flag, t_flagtype *count);
@@ -75,8 +76,6 @@ int		is_array_sorted(t_list *lst);
 void	print_benchmark(t_stats *stats);
 void	disorder(t_list *lst_a, t_stats *stats);
 int		index_table(t_list *lst, int size);
-int		bucket_sort(t_list **lst_a, t_list **lst_b, t_flagtype *count,
+void	bucket_sort(t_list **lst_a, t_list **lst_b, t_flagtype *count,
 			t_stats *stats);
-void	size_selection(t_flagtype *count, t_list **lst_a,
-			t_list **lst_b, t_stats *stats);
 #endif

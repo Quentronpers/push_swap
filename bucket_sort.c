@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bucket_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 09:06:24 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/20 13:16:25 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/20 17:34:00 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,18 +78,53 @@ static void	stack_b(t_list **a, t_list **b, int bucket, t_stats *s)
 	}
 }
 
-int	bucket_sort(t_list **lst_a, t_list **lst_b,
+double	ft_sqrt(double n)
+{
+	double min;
+	double max;
+	double milieu;
+	double precision;
+	
+	precision = 0.01;
+	min = 0;
+	max = n;
+	if (n < 0)
+		return (-1.0);
+	if (n == 0 || n == 1)
+		return (n);
+	if (n < 1)
+		max = 1.0;
+	while ((max - min) > precision)
+	{
+		milieu = (min + max) / 2;
+		if (milieu * milieu > n)
+			max = milieu;
+		else
+			min = milieu;
+	}
+	return (milieu);
+}
+
+void	bucket_sort(t_list **lst_a, t_list **lst_b,
 		t_flagtype *count, t_stats *stats)
 {
 	int	bucket_size;
 
 	if (!lst_a || !*lst_a || is_array_sorted(*lst_a)
 		|| index_table(*lst_a, count->szstk) == 1)
-		return (1);
+	{
+		count->error = 1;
+		return ;
+	}
 	stats->strategy = "Medium";
 	stats->complexity = "O(n √ n)";
-	bucket_size = (int)sqrt(count->szstk);
+	bucket_size = (int)ft_sqrt(count->szstk);
+	if (bucket_size == -1)
+	{
+		count->error = 1;
+		return ;
+	}
 	stack_b(lst_a, lst_b, bucket_size, stats);
 	stack_a(lst_a, lst_b, stats);
-	return (0);
+	return ;
 }
