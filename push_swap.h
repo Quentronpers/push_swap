@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/20 12:53:55 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/20 12:59:33 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,5 +77,6 @@ void	disorder(t_list *lst_a, t_stats *stats);
 int		index_table(t_list *lst, int size);
 int		bucket_sort(t_list **lst_a, t_list **lst_b, t_flagtype *count,
 			t_stats *stats);
-void	size_selection(t_flagtype *count, t_list **lst_a, t_list **lst_b, t_stats *stats);
+void	size_selection(t_flagtype *count, t_list **lst_a,
+			t_list **lst_b, t_stats *stats);
 #endif
