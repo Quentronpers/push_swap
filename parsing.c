@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/19 17:21:06 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/20 11:22:59 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ size_t	ft_scan(char *c, t_flagtype *count)
 		return (3);
 	if ((c[i] >= '0' && c[i] <= '9') || (c[i] == '-' && c[i + 1] != '-'))
 	{
-		i++;
 		while (c[i])
 		{
 			if (ft_isdigit(c[i]) == 0 && c[i] != ' ')

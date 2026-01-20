@@ -8,6 +8,7 @@ INC         = push_swap.h
 SRC         = parsing.c \
               flags.c \
               benchmark.c \
+			  bucket_sort.c\
               complex_swap.c \
               disorder_calculator.c \
               simple_swap.c \
@@ -24,7 +25,7 @@ INCLUDES    = -I. -I$(LIBFT_DIR) -I$(PRINTF_LIB)
 all: $(NAME)
 
 $(NAME): $(OBJ) $(LIBFT) $(PRINTF)
-	$(CC) $(CC_FLAGS) $(OBJ) $(LIBFT) $(PRINTF) -o $(NAME)
+	$(CC) $(CC_FLAGS) $(OBJ) $(LIBFT) $(PRINTF) -o $(NAME) -lm
 
 %.o: %.c 
 	$(CC) $(CC_FLAGS) $(INCLUDES) -c $< -o $@

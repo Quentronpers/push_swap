@@ -5,85 +5,91 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/01/16 13:40:49 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/19 15:26:45 by ldemaill         ###   ########.fr       */
+/*   Created: 2026/01/20 09:06:24 by ldemaill          #+#    #+#             */
+/*   Updated: 2026/01/20 09:20:19 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <math.h>
-#include <stdlib.h>
 #include "push_swap.h"
 
-void	bzero(void *s, size_t n)
+static int	ft_whereis(t_list *lst_b, int value)
 {
-	size_t	i;
-	char	*str;
+	int pos;
 
-	i = 0;
-	str = (char *)s;
-	while (i < n && n != 0)
-		str[i++] = 0;
-}
-
-void **bucket_sort(int *stack, int szstack)
-{
-	int **full_bucket;
-	int *tmp;
-	int i;
-
-	i = 0;
-	full_bucket = split_bucket(stack, szstack);
-	if (!full_bucket)
-		return ;
-	while (full_bucket[i])
+	pos = 0;
+	while (lst_b)
 	{
-		selection_sort(full_bucket[i]);
-		i++;
+		if ((int)(ssize_t)lst_b->content == value)
+			return (pos);
+		pos++;
+		lst_b = lst_b->next;
+
 	}
-	i = 0;
+	return (-1);
 }
 
-int **split_bucket(t_list **stack, t_flagtype *count)
+static void	stack_a(t_list **lst_a, t_list **lst_b, t_stats *stats)
 {
-	int **b_bucket;
-	int *l_bucket;
-	int nb_buckets;
-	int i;
+	int	sz_stack_b;
+	int	value;
+	int	target;
+	
+	sz_stack_b = ft_lstsize(*lst_b);
+	while (sz_stack_b > 0)
+	{
+		value = sz_stack_b - 1;
+		target = ft_whereis(*lst_b, value);
+		if (target <= sz_stack_b / 2)
+		{
+			while ((int)(ssize_t)(*lst_b)->content != value)
+				ft_r(lst_b, 1, stats);
+		}
+		else
+		{
+			while ((int)(ssize_t)(*lst_b)->content != value)
+				ft_rrx(lst_b, 1, stats);
+		}
+		ft_p(lst_a, lst_b, 0, stats);
+		sz_stack_b--;
+	}
+}
+
+static void	stack_b(t_list **a, t_list **b, int bucket, t_stats *s)
+{
+	int	i;
+	int	val;
 	
 	i = 0;
-	nb_buckets = (int)sqrt(count->szstk);
-	if (nb_buckets == 0)
-		return ;
-	b_bucket = malloc(sizeof(t_list**) * nb_buckets);
-	if (!b_bucket)
-		return ;
-	while (i < nb_buckets)
+	while (*a)
 	{
-		l_bucket = malloc(sizeof(t_list*) * (count->szstk + nb_buckets - 1) / nb_buckets);
-		if (!l_bucket)
-			return ;
-		bzero(l_bucket, sizeof(t_list*) * (count->szstk + nb_buckets - 1) / nb_buckets);
-		b_bucket[i] = l_bucket;
-		i++;
+		val = (int)(ssize_t)(*a)->content;
+		if (val <= i)
+		{
+			ft_p(b, a, 1, s);
+			ft_r(b, 1, s);
+			i++;
+		}
+		else if (val <= i + bucket)
+		{
+			ft_p(b, a, 1, s);
+			i++;
+		}
+		else
+		ft_r(a, 0, s);
 	}
-	return (b_bucket);
 }
 
-int main(void)
+int	bucket_sort(t_list **lst_a, t_list **lst_b, t_flagtype *count, t_stats *stats)
 {
-	int stack[7] = {7,4,5,6,8,9,1};
-	int size = 7;
-	int **result = bucket_sort(stack, size);
-	int i = 0;
-	int j;
-
-	while (result[i])
-	{
-		j = 0;
-		while (printf("%d\n", result[i][j]))
-			j++;
-		i++;
-	}
+	int	bucket_size;
+	
+	if (!lst_a || !*lst_a || is_array_sorted(*lst_a)
+		|| index_table(*lst_a, count->szstk) == 1)
+		return (1);
+	stats->strategy = "Medium";
+	stats->complexity = "O(n √ n)";
+	bucket_size = (int)sqrt(count->szstk);
+	stack_b(lst_a, lst_b, bucket_size, stats);
+	stack_a(lst_a, lst_b, stats);
 	return (0);
 }

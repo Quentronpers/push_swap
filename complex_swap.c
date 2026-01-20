@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex_swap.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/19 09:58:07 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/20 10:38:06 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ static	void	set_index(t_list *lst, int *tab, int size)
 	}
 }
 
-static	int	index_table(t_list *lst, int size)
+int	index_table(t_list *lst, int size)
 {
 	int		*tab;
 	int		i;
@@ -87,7 +87,7 @@ static	int	index_table(t_list *lst, int size)
 	tmp = lst;
 	tab = malloc(sizeof(int) * size);
 	if (!tab)
-		return (0);
+		return (1);
 	while (i < size)
 	{
 		tab[i] = (int)(ssize_t)tmp->content;
@@ -97,7 +97,7 @@ static	int	index_table(t_list *lst, int size)
 	sorting_tab(tab, size);
 	set_index(lst, tab, size);
 	free(tab);
-	return (1);
+	return (0);
 }
 
 void	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats)
@@ -106,7 +106,7 @@ void	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats)
 	int	tmp_size;
 
 	if (!lst_a || !*lst_a || is_array_sorted(*lst_a)
-		|| !index_table(*lst_a, size))
+		|| index_table(*lst_a, size) == 1)
 		return ;
 	stats->strategy = "Complex";
 	stats->complexity = "O(n log n)";
