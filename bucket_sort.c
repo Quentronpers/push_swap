@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bucket_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 09:06:24 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 10:08:55 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 12:20:43 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static void	stack_a(t_list **lst_a, t_list **lst_b, t_stats *stats)
 {
 	int		sz_stack_b;
 	int		value;
-	int	target;
+	int		target;
 
 	sz_stack_b = ft_lstsize(*lst_b);
 	while (sz_stack_b > 0)
