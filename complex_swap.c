@@ -6,13 +6,13 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 09:50:54 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 10:07:42 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static size_t	run_pass(ssize_t *tab, size_t i, size_t limit, size_t step)
+static size_t	run_pass(int *tab, size_t i, size_t limit, size_t step)
 {
 	size_t	tmp;
 	size_t	swapped;
@@ -32,7 +32,7 @@ static size_t	run_pass(ssize_t *tab, size_t i, size_t limit, size_t step)
 	return (swapped);
 }
 
-static void	sorting_tab(ssize_t *tab, size_t size)
+static void	sorting_tab(int *tab, size_t size)
 {
 	size_t	start;
 	int		end;
@@ -55,7 +55,7 @@ static void	sorting_tab(ssize_t *tab, size_t size)
 	}
 }
 
-static	void	set_index(t_list *lst, ssize_t *tab, size_t size)
+static	void	set_index(t_list *lst, int *tab, size_t size)
 {
 	size_t	i;
 	t_list	*tmp;
@@ -79,7 +79,7 @@ static	void	set_index(t_list *lst, ssize_t *tab, size_t size)
 
 size_t	index_table(t_list *lst, size_t size)
 {
-	ssize_t	*tab;
+	int	*tab;
 	size_t	i;
 	t_list	*tmp;
 
