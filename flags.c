@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 09:01:41 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 13:30:56 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/21 13:56:26 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,3 @@ size_t	ft_testflag(char *argv, t_flagtype *count)
 	i++;
 	return (3);
 }
-
