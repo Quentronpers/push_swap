@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/20 18:26:04 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:15:10 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,12 +38,12 @@ size_t	ft_scan(char *c, t_flagtype *count)
 		return (1);
 	if (test == 3)
 		return (3);
-	if ((c[i] >= '0' && c[i] <= '9') || (c[i] == '-' && c[i + 1] != '-'))//Probleme de condition - qui skip ou qui ne rentre pas dans la condition, le bug du "5 6 -4"
+	if ((c[i] >= '0' && c[i] <= '9') || (c[i] == '-' && c[i + 1] != '-'))
 	{
 		i++;
 		while (c[i])
 		{
-			if (ft_isdigit(c[i]) == 0 && c[i] != ' ')
+			if (ft_isdigit(c[i]) == 0 && (c[i] != ' ' && c[i] != '-'))
 				return (1);
 			if (c[i++] == ' ')
 				space = 2;

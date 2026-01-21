@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 11:42:48 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/20 15:58:38 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:07:28 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static int	ft_error(t_list **lst_a)
 {
 	ft_lstclear(lst_a, NULL);
-	ft_printf("Error\n");
+	ft_putstr_fd("Error\n", 2);
 	return (0);
 }
 

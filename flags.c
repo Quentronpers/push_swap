@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   flags.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 09:01:41 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/19 08:10:46 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:05:57 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,15 @@ int	ft_flag(char *flag, t_flagtype *count)
 {
 	if (flag)
 	{
-		if (ft_strncmp(flag, "--simple", 8) == 0 && ft_strlen(flag) == 8)
+		if (ft_strncmp(flag, "--simple", 8) == 0)
 			count->simple++;
-		else if (ft_strncmp(flag, "--medium", 8) == 0 && ft_strlen(flag) == 8)
+		else if (ft_strncmp(flag, "--medium", 8) == 0)
 			count->medium++;
-		else if (ft_strncmp(flag, "--complex", 9) == 0 && ft_strlen(flag) == 9)
+		else if (ft_strncmp(flag, "--complex", 9) == 0)
 			count->complex++;
-		else if (ft_strncmp(flag, "--adaptive", 10)
-			== 0 && ft_strlen(flag) == 10)
+		else if (ft_strncmp(flag, "--adaptive", 10) == 0)
 			count->adaptative++;
-		else if (ft_strncmp(flag, "--bench", 7) == 0 && ft_strlen(flag) == 7)
+		else if (ft_strncmp(flag, "--bench", 7) == 0)
 			count->bench++;
 		else
 			return (1);

@@ -1,9 +1,9 @@
 CC          = cc
 CC_FLAGS    = -Werror -Wall -Wextra -MMD -MP
 LIBFT_DIR   = libft/
-PRINTF_LIB  = ft_printf/
+# PRINTF_LIB  = ft_printf/
 LIBFT       = $(LIBFT_DIR)libft.a
-PRINTF      = $(PRINTF_LIB)libftprintf.a
+# PRINTF      = $(PRINTF_LIB)libftprintf.a
 INC         = push_swap.h
 SRC         = parsing.c \
               algo_selector.c\
@@ -20,12 +20,12 @@ SRC         = parsing.c \
 OBJ         = $(SRC:%.c=obj/%.o)
 DEP         = $(SRC:%.c=obj/%.d)
 NAME        = push_swap
-INCLUDES    = -I. -I$(LIBFT_DIR) -I$(PRINTF_LIB)
+INCLUDES    = -I. -I$(LIBFT_DIR) 
 
 all: $(NAME)
 
-$(NAME): $(OBJ) $(LIBFT) $(PRINTF)
-	$(CC) $(CC_FLAGS) $(OBJ) $(LIBFT) $(PRINTF) -o $(NAME)
+$(NAME): $(OBJ) $(LIBFT)
+	$(CC) $(CC_FLAGS) $(OBJ) $(LIBFT) -o $(NAME)
 
 obj/%.o: %.c 
 	@mkdir -p obj
@@ -34,8 +34,8 @@ obj/%.o: %.c
 $(LIBFT): force
 	$(MAKE) bonus -C $(LIBFT_DIR)
 
-$(PRINTF): force
-	$(MAKE) -C $(PRINTF_LIB)
+# $(PRINTF): force
+# 	$(MAKE) -C $(PRINTF_LIB)
 	
 force :
 
