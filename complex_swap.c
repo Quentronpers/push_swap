@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 12:04:34 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/21 12:18:05 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ static	void	set_index(t_list *lst, int *tab, size_t size)
 
 size_t	index_table(t_list *lst, size_t size)
 {
-	int	*tab;
+	int		*tab;
 	size_t	i;
 	t_list	*tmp;
 
