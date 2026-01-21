@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   complex_swap.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 10:07:42 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 12:04:34 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static size_t	run_pass(int *tab, size_t i, size_t limit, size_t step)
+static size_t	run_pass(int *tab, ssize_t i, ssize_t limit, ssize_t step)
 {
-	size_t	tmp;
-	size_t	swapped;
+	int	tmp;
+	int	swapped;
 
 	swapped = 0;
 	while ((step > 0 && i < limit) || (step < 0 && i > limit))
@@ -34,8 +34,8 @@ static size_t	run_pass(int *tab, size_t i, size_t limit, size_t step)
 
 static void	sorting_tab(int *tab, size_t size)
 {
-	size_t	start;
-	int		end;
+	ssize_t	start;
+	ssize_t	end;
 	size_t	swp;
 
 	start = 0;
