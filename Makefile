@@ -32,6 +32,9 @@ obj/%.o: %.c
 $(LIBFT): force
 	$(MAKE) bonus -C $(LIBFT_DIR)
 
+force :
+	$(MAKE) bonus -C $(LIBFT_DIR)
+
 clean:
 	rm -rf obj
 	rm -rf $(OBJ) $(DEP)
