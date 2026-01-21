@@ -6,15 +6,15 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 09:06:24 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/20 17:34:00 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:47:07 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	ft_whereis(t_list *lst_b, int value)
+static ssize_t	ft_whereis(t_list *lst_b, int value)
 {
-	int	pos;
+	ssize_t	pos;
 
 	pos = 0;
 	while (lst_b)
@@ -31,7 +31,7 @@ static void	stack_a(t_list **lst_a, t_list **lst_b, t_stats *stats)
 {
 	int	sz_stack_b;
 	int	value;
-	int	target;
+	ssize_t	target;
 
 	sz_stack_b = ft_lstsize(*lst_b);
 	while (sz_stack_b > 0)
