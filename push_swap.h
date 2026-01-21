@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 09:34:57 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:42:16 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define PUSH_SWAP_H
 
 # include "libft/libft.h"
-# include "ft_printf/ft_printf.h"
 # include <stdbool.h>
 # include <math.h>
 
