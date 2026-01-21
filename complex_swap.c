@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 09:38:54 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:50:54 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static size_t	run_pass(ssize_t *tab, size_t i, size_t limit, size_t step)
 static void	sorting_tab(ssize_t *tab, size_t size)
 {
 	size_t	start;
-	int	end;
+	int		end;
 	size_t	swp;
 
 	start = 0;

@@ -6,13 +6,13 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 09:34:48 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:52:55 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static	void	ft_free(char **stack)
+static void	ft_free(char **stack)
 {
 	size_t	j;
 

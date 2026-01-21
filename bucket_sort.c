@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 09:06:24 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 09:47:07 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:52:02 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ static ssize_t	ft_whereis(t_list *lst_b, int value)
 
 static void	stack_a(t_list **lst_a, t_list **lst_b, t_stats *stats)
 {
-	int	sz_stack_b;
-	int	value;
+	int		sz_stack_b;
+	int		value;
 	ssize_t	target;
 
 	sz_stack_b = ft_lstsize(*lst_b);
@@ -80,11 +80,11 @@ static void	stack_b(t_list **a, t_list **b, int bucket, t_stats *s)
 
 double	ft_sqrt(double n)
 {
-	double min;
-	double max;
-	double milieu;
-	double precision;
-	
+	double	min;
+	double	max;
+	double	milieu;
+	double	precision;
+
 	precision = 0.01;
 	min = 0;
 	max = n;

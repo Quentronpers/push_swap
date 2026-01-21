@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:47:56 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 09:21:09 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:50:13 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,8 @@ static ssize_t	get_min_value(t_list *lst)
 	return (min);
 }
 
-void	selection_sort(t_list **lst_a, t_list **lst_b, size_t size, t_stats *stats)
+void	selection_sort(t_list **lst_a, t_list **lst_b, size_t size,
+			t_stats *stats)
 {
 	ssize_t	min;
 

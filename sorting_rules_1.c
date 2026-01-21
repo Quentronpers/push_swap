@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:35:28 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 09:27:45 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:50:39 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,8 @@ void	ft_ss(t_list **lst_a, t_list **lst_b, t_stats *stats)
 	}
 }
 
-void	ft_p(t_list **lst_to, t_list **lst_from, size_t lst_choice, t_stats *stats)
+void	ft_p(t_list **lst_to, t_list **lst_from, size_t lst_choice,
+			t_stats *stats)
 {
 	t_list	*tmp;
 
