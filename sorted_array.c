@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   sorted_array.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 11:05:49 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 11:07:15 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:23:01 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_array_sorted(t_list *lst)
+size_t	is_array_sorted(t_list *lst)
 {
 	while (lst && lst->next)
 	{

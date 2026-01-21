@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sorting_rules_1.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:35:28 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/14 14:23:58 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:27:45 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,10 @@ static void	swap_stack(t_list **lst)
 	*lst = second;
 }
 
-int	ft_swap(t_list **lst, int lst_choice, t_stats *stats)
+void	ft_swap(t_list **lst, size_t lst_choice, t_stats *stats)
 {
 	if (!lst || !*lst || !(*lst)->next)
-		return (0);
+		return ;
 	swap_stack(lst);
 	if (stats)
 	{
@@ -43,10 +43,9 @@ int	ft_swap(t_list **lst, int lst_choice, t_stats *stats)
 		ft_putendl_fd("sa", 1);
 	else if (lst_choice == 1)
 		ft_putendl_fd("sb", 1);
-	return (1);
 }
 
-int	ft_ss(t_list **lst_a, t_list **lst_b, t_stats *stats)
+void	ft_ss(t_list **lst_a, t_list **lst_b, t_stats *stats)
 {
 	int	swapped_a;
 	int	swapped_b;
@@ -72,15 +71,14 @@ int	ft_ss(t_list **lst_a, t_list **lst_b, t_stats *stats)
 		}
 		ft_putendl_fd("ss", 1);
 	}
-	return (1);
 }
 
-int	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice, t_stats *stats)
+void	ft_p(t_list **lst_to, t_list **lst_from, size_t lst_choice, t_stats *stats)
 {
 	t_list	*tmp;
 
 	if (!lst_from || !*lst_from)
-		return (0);
+		return ;
 	tmp = *lst_from;
 	*lst_from = (*lst_from)->next;
 	tmp->next = NULL;
@@ -97,15 +95,14 @@ int	ft_p(t_list **lst_to, t_list **lst_from, int lst_choice, t_stats *stats)
 		ft_putendl_fd("pa", 1);
 	else if (lst_choice == 1)
 		ft_putendl_fd("pb", 1);
-	return (1);
 }
 
-int	ft_r(t_list **lst, int lst_choice, t_stats *stats)
+void	ft_r(t_list **lst, size_t lst_choice, t_stats *stats)
 {
 	t_list	*tmp;
 
 	if (!lst || !*lst || !(*lst)->next)
-		return (0);
+		return ;
 	tmp = *lst;
 	*lst = (*lst)->next;
 	tmp->next = NULL;
@@ -122,5 +119,4 @@ int	ft_r(t_list **lst, int lst_choice, t_stats *stats)
 		ft_putendl_fd("ra", 1);
 	else if (lst_choice == 1)
 		ft_putendl_fd("rb", 1);
-	return (1);
 }

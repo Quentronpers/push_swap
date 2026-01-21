@@ -1,9 +1,7 @@
 CC          = cc
 CC_FLAGS    = -Werror -Wall -Wextra -MMD -MP
 LIBFT_DIR   = libft/
-# PRINTF_LIB  = ft_printf/
 LIBFT       = $(LIBFT_DIR)libft.a
-# PRINTF      = $(PRINTF_LIB)libftprintf.a
 INC         = push_swap.h
 SRC         = parsing.c \
               algo_selector.c\
@@ -34,22 +32,15 @@ obj/%.o: %.c
 $(LIBFT): force
 	$(MAKE) bonus -C $(LIBFT_DIR)
 
-# $(PRINTF): force
-# 	$(MAKE) -C $(PRINTF_LIB)
-	
-force :
-
 clean:
 	rm -rf obj
 	rm -rf $(OBJ) $(DEP)
 	$(MAKE) clean -C $(LIBFT_DIR)
-	$(MAKE) clean -C $(PRINTF_LIB)
 
 fclean: clean
 	rm -rf obj
 	rm -rf $(NAME)
 	$(MAKE) fclean -C $(LIBFT_DIR)
-	$(MAKE) fclean -C $(PRINTF_LIB)
 
 re: fclean all
 

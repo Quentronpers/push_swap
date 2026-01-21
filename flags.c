@@ -6,15 +6,15 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 09:01:41 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 09:05:57 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:31:19 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_testflag(char *argv, t_flagtype *count)
+size_t	ft_testflag(char *argv, t_flagtype *count)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	if (argv[i] == '-' && argv[i + 1] == '-')
@@ -32,7 +32,7 @@ int	ft_testflag(char *argv, t_flagtype *count)
 	return (3);
 }
 
-int	ft_flag(char *flag, t_flagtype *count)
+size_t	ft_flag(char *flag, t_flagtype *count)
 {
 	if (flag)
 	{

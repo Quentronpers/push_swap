@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 09:15:10 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:34:48 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static	void	ft_free(char **stack)
 {
-	int	j;
+	size_t	j;
 
 	j = 0;
 	if (stack)
@@ -25,11 +25,11 @@ static	void	ft_free(char **stack)
 	}
 }
 
-size_t	ft_scan(char *c, t_flagtype *count)
+static size_t	ft_scan(char *c, t_flagtype *count)
 {
 	size_t	i;
 	size_t	space;
-	int		test;
+	size_t	test;
 
 	space = 1;
 	i = 0;
@@ -54,7 +54,7 @@ size_t	ft_scan(char *c, t_flagtype *count)
 	return (space);
 }
 
-int	parsing_utils(char	**stack, char *argv, t_list **ls)
+static size_t	parsing_utils(char	**stack, char *argv, t_list **ls)
 {
 	size_t		j;
 	long long	res;
@@ -82,7 +82,7 @@ int	parsing_utils(char	**stack, char *argv, t_list **ls)
 	return (0);
 }
 
-int	ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls)
+size_t	ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls)
 {
 	char		**stack;
 	long long	scan;

@@ -6,16 +6,16 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/20 10:38:06 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:38:54 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	run_pass(int *tab, int i, int limit, int step)
+static size_t	run_pass(ssize_t *tab, size_t i, size_t limit, size_t step)
 {
-	int	tmp;
-	int	swapped;
+	size_t	tmp;
+	size_t	swapped;
 
 	swapped = 0;
 	while ((step > 0 && i < limit) || (step < 0 && i > limit))
@@ -32,11 +32,11 @@ static int	run_pass(int *tab, int i, int limit, int step)
 	return (swapped);
 }
 
-static void	sorting_tab(int *tab, int size)
+static void	sorting_tab(ssize_t *tab, size_t size)
 {
-	int	start;
+	size_t	start;
 	int	end;
-	int	swp;
+	size_t	swp;
 
 	start = 0;
 	end = size - 1;
@@ -55,9 +55,9 @@ static void	sorting_tab(int *tab, int size)
 	}
 }
 
-static	void	set_index(t_list *lst, int *tab, int size)
+static	void	set_index(t_list *lst, ssize_t *tab, size_t size)
 {
-	int		i;
+	size_t	i;
 	t_list	*tmp;
 
 	tmp = lst;
@@ -66,7 +66,7 @@ static	void	set_index(t_list *lst, int *tab, int size)
 		i = 0;
 		while (i < size)
 		{
-			if ((int)(ssize_t)tmp->content == tab[i])
+			if ((int)(ssize_t)tmp->content == (int)tab[i])
 			{
 				tmp->content = (void *)(ssize_t)i;
 				break ;
@@ -77,10 +77,10 @@ static	void	set_index(t_list *lst, int *tab, int size)
 	}
 }
 
-int	index_table(t_list *lst, int size)
+size_t	index_table(t_list *lst, size_t size)
 {
-	int		*tab;
-	int		i;
+	ssize_t	*tab;
+	size_t	i;
 	t_list	*tmp;
 
 	i = 0;
@@ -100,10 +100,10 @@ int	index_table(t_list *lst, int size)
 	return (0);
 }
 
-void	radix_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats)
+void	radix_sort(t_list **lst_a, t_list **lst_b, size_t size, t_stats *stats)
 {
-	int	i;
-	int	tmp_size;
+	size_t	i;
+	size_t	tmp_size;
 
 	if (!lst_a || !*lst_a || is_array_sorted(*lst_a)
 		|| index_table(*lst_a, size) == 1)

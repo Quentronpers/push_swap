@@ -3,33 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   simple_swap.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:47:56 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/15 10:57:20 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/21 09:21:09 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	sort_three(t_list **lst, t_stats *stats)
+static void	sort_three(t_list **lst, t_stats *stats)
 {
 	ssize_t	a;
 	ssize_t	b;
 	ssize_t	c;
-	int		count;
 
-	count = 0;
 	a = (ssize_t)(*lst)->content;
 	b = (ssize_t)(*lst)->next->content;
 	c = (ssize_t)(*lst)->next->next->content;
 	if (a > b && a > c)
-		count += ft_r(lst, 0, stats);
+		ft_r(lst, 0, stats);
 	else if (b > a && b > c)
-		count += ft_rrx(lst, 0, stats);
+		ft_rrx(lst, 0, stats);
 	if ((ssize_t)(*lst)->content > (ssize_t)(*lst)->next->content)
-		count += ft_swap(lst, 0, stats);
-	return (count);
+		ft_swap(lst, 0, stats);
 }
 
 static ssize_t	get_min_value(t_list *lst)
@@ -46,7 +43,7 @@ static ssize_t	get_min_value(t_list *lst)
 	return (min);
 }
 
-void	selection_sort(t_list **lst_a, t_list **lst_b, int size, t_stats *stats)
+void	selection_sort(t_list **lst_a, t_list **lst_b, size_t size, t_stats *stats)
 {
 	ssize_t	min;
 
