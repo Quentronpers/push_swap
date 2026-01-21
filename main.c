@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 11:42:48 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 09:07:28 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 13:26:04 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	main(int argc, char **argv)
 	lst_a = NULL;
 	ft_bzero(&count, sizeof(t_flagtype));
 	ft_bzero(&stats, sizeof(t_stats));
-	if (argc < 1)
+	if (argc <= 1)
 		return (0);
 	if (ft_parsing(1, argv, &count, &lst_a) == 1 || count.szstk <= 1)
 		return (ft_error(&lst_a));

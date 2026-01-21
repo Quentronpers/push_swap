@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   algo_selector.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 15:25:54 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 09:49:56 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/21 13:53:25 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ void	ft_select_algo(t_flagtype *count, t_list **lst_a, t_stats *stats)
 			size_selection(count, lst_a, &lst_b, stats);
 		else if (stats->disorder < 0.2)
 			size_selection(count, lst_a, &lst_b, stats);
+		stats->strategy = "Adaptive";
 	}
 	if (count->bench == 1)
 		print_benchmark(stats);
