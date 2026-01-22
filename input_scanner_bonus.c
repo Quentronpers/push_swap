@@ -6,17 +6,29 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 09:27:54 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/22 12:04:25 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/22 13:16:55 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
+
+static	int	ft_free(char *line, t_list **lst_b)
+{
+	if (line)
+		free(line);
+	ft_error_bonus(lst_b, false);
+	return (1);
+}
 
 static	int	ft_input_scanner_2(char *line, t_list **lst_a,
 	t_list **lst_b, t_stats *stats)
 {
 	if (ft_strncmp(line, "sb\n", 3) == 0)
 		ft_swap(lst_b, 1, stats);
+	else if (ft_strncmp(line, "rb\n", 3) == 0)
+		ft_r(lst_b, 1, stats);
+	else if (ft_strncmp(line, "sa\n", 3) == 0)
+		ft_swap(lst_a, 0, stats);
 	else if (ft_strncmp(line, "ss\n", 3) == 0)
 		ft_ss(lst_a, lst_b, stats);
 	else if (ft_strncmp(line, "pa\n", 3) == 0)
@@ -46,14 +58,12 @@ int	ft_input_scanner(t_list **lst_a, t_stats *stats)
 	i = 0;
 	stats->print_logs = 1;
 	line = get_next_line(0);
+	if (!line)
+		return (ft_free(line, &lst_b));
 	while (line)
 	{
 		if (ft_strncmp(line, "ra\n", 3) == 0)
 			ft_r(lst_a, 0, stats);
-		else if (ft_strncmp(line, "rb\n", 3) == 0)
-			ft_r(&lst_b, 1, stats);
-		else if (ft_strncmp(line, "sa\n", 3) == 0)
-			ft_swap(lst_a, 0, stats);
 		else
 			i = (ft_input_scanner_2(line, lst_a, &lst_b, stats));
 		free(line);
@@ -61,6 +71,6 @@ int	ft_input_scanner(t_list **lst_a, t_stats *stats)
 			break ;
 		line = get_next_line(0);
 	}
-	ft_lstclear(&lst_b, NULL);
+	ft_free(line, &lst_b);
 	return (i);
 }

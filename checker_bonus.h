@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/22 10:04:24 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/22 13:00:21 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 size_t	ft_checker_parsing(size_t i,
 			char **argv, t_flagtype *count, t_list **ls);
-int		ft_error_bonus(t_list **lst_a);
+int		ft_error_bonus(t_list **lst_a, int write);
 int		ft_input_scanner(t_list **lst_a, t_stats *stats);
 
 #endif
