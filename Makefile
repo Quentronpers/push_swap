@@ -6,12 +6,12 @@
 #    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/22 09:31:43 by qdecross          #+#    #+#              #
-#    Updated: 2026/01/22 10:09:32 by qdecross         ###   ########.fr        #
+#    Updated: 2026/01/22 11:00:54 by qdecross         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC          = cc
-CC_FLAGS    = -Werror -Wall -Wextra -MMD -MP
+CC_FLAGS    = -Werror -Wall -Wextra -MMD -MP -g
 LIBFT_DIR   = libft/
 GNL_DIR		= get_next_line/
 LIBFT       = $(LIBFT_DIR)libft.a
@@ -40,6 +40,8 @@ SRC_BONUS   = checker_bonus.c \
               input_scanner_bonus.c \
 			  sorting_rules_1.c \
               sorting_rules_2.c \
+			  sorted_array.c \
+			  disorder_calculator.c \
 			  $(GNL_DIR)get_next_line.c \
               $(GNL_DIR)get_next_line_utils.c
 
