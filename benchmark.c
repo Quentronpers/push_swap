@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 10:09:43 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 13:47:50 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/22 14:05:49 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,21 @@
 
 static	void	disorder_printer(t_stats *stats)
 {
+	const int	total_val = (int)(stats->disorder * 10000);
+	const int	integer = total_val / 100;
+	const int	decimal = total_val % 100;
+
 	if (stats->disorder > 0.0 && stats->disorder < 1.0)
 	{
-		ft_putstr_fd("0.", 2);
-		ft_putnbr_fd((int)(stats->disorder * 100), 2);
+		ft_putnbr_fd(integer, 2);
+		ft_putchar_fd('.', 2);
+		ft_putnbr_fd(decimal, 2);
+		ft_putchar_fd('%', 2);
 	}
-	else
-	{
-		ft_putnbr_fd((int)stats->disorder, 2);
-		ft_putstr_fd(".00", 2);
-	}
+	else if (stats->disorder == 0.0)
+		ft_putstr_fd("00.00%%", 2);
+	else if (stats->disorder == 1.0)
+		ft_putstr_fd("100.00%%", 2);
 	ft_putstr_fd("\n", 2);
 }
 
