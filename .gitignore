@@ -1,1 +1,9 @@
+.gitignore
 .vscode/launch.json
+checker_linux
+push_swap
+/obj
+libft/obj
+libft/.bonus
+libft/libft.a
+checker

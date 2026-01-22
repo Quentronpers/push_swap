@@ -4,7 +4,7 @@
 
 Le but de ce projet est de creer un programme capable de trier des listes de nombres dans l'ordre croissant
 en choisissant l'algorythme qui fera le moins d'operation afin d'etre egalement le plus rapide.
-Ce projet a permis de découvrir des notions d'algorythmie et de traitement d'information.
+Ce projet a permis de découvrir des notions d'algorythmie et de gestions de piles (stacks).
 
 # Instruction d'utilisation
 
@@ -21,5 +21,9 @@ Le programme accepte plusieurs flag :
  
 # Ressources
 
+Pour les explications sur les differentes sorte algorythmes et leur fonctionnement google a ete une tres bonne source de documentation complété par GEMINI pour les details qui nous paraissaient obscurs.
+Pour les diverses securités et tests nos pairs ont été beaucoup consultés.
 
-# Technical explanation
+# Technical choice and explanation
+
+
