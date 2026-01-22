@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sorting_rules_2.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:35:28 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 09:29:11 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/22 11:49:49 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ void	ft_rr(t_list **lst_a, t_list **lst_b, t_stats *stats)
 		stats->total_ops++;
 		stats->rr++;
 	}
-	ft_putendl_fd("rr", 1);
+	if (stats->print_logs != true)
+		ft_putendl_fd("rr", 1);
 }
 
 void	ft_rrx(t_list **lst, size_t lst_choice, t_stats *stats)
@@ -56,9 +57,9 @@ void	ft_rrx(t_list **lst, size_t lst_choice, t_stats *stats)
 		else if (lst_choice == 1)
 			stats->rrb++;
 	}
-	if (lst_choice == 0)
+	if (lst_choice == 0 && stats->print_logs != true)
 		ft_putendl_fd("rra", 1);
-	else if (lst_choice == 1)
+	else if (lst_choice == 1 && stats->print_logs != true)
 		ft_putendl_fd("rrb", 1);
 }
 
@@ -87,5 +88,6 @@ void	ft_rrr(t_list **lst_a, t_list **lst_b, t_stats *stats)
 		stats->total_ops++;
 		stats->rrr++;
 	}
-	ft_putendl_fd("rrr", 1);
+	if (stats->print_logs != true)
+		ft_putendl_fd("rrr", 1);
 }

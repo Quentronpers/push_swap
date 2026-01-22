@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sorting_rules_1.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:35:28 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 09:50:39 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/22 11:48:54 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,9 @@ void	ft_swap(t_list **lst, size_t lst_choice, t_stats *stats)
 		else if (lst_choice == 1)
 			stats->sb++;
 	}
-	if (lst_choice == 0)
+	if (lst_choice == 0 && stats->print_logs != true)
 		ft_putendl_fd("sa", 1);
-	else if (lst_choice == 1)
+	else if (lst_choice == 1 && stats->print_logs != true)
 		ft_putendl_fd("sb", 1);
 }
 
@@ -69,7 +69,8 @@ void	ft_ss(t_list **lst_a, t_list **lst_b, t_stats *stats)
 			stats->total_ops++;
 			stats->ss++;
 		}
-		ft_putendl_fd("ss", 1);
+		if (stats->print_logs != true)
+			ft_putendl_fd("ss", 1);
 	}
 }
 
@@ -92,9 +93,9 @@ void	ft_p(t_list **lst_to, t_list **lst_from, size_t lst_choice,
 		else if (lst_choice == 1)
 			stats->pb++;
 	}
-	if (lst_choice == 0)
+	if (lst_choice == 0 && stats->print_logs != true)
 		ft_putendl_fd("pa", 1);
-	else if (lst_choice == 1)
+	else if (lst_choice == 1 && stats->print_logs != true)
 		ft_putendl_fd("pb", 1);
 }
 
@@ -116,8 +117,8 @@ void	ft_r(t_list **lst, size_t lst_choice, t_stats *stats)
 		else if (lst_choice == 1)
 			stats->rb++;
 	}
-	if (lst_choice == 0)
+	if (lst_choice == 0 && stats->print_logs != true)
 		ft_putendl_fd("ra", 1);
-	else if (lst_choice == 1)
+	else if (lst_choice == 1 && stats->print_logs != true)
 		ft_putendl_fd("rb", 1);
 }
