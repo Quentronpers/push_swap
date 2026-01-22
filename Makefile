@@ -6,13 +6,14 @@
 #    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/22 09:31:43 by qdecross          #+#    #+#              #
-#    Updated: 2026/01/22 09:39:49 by qdecross         ###   ########.fr        #
+#    Updated: 2026/01/22 10:09:32 by qdecross         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC          = cc
 CC_FLAGS    = -Werror -Wall -Wextra -MMD -MP
 LIBFT_DIR   = libft/
+GNL_DIR		= get_next_line/
 LIBFT       = $(LIBFT_DIR)libft.a
 INC         = push_swap.h
 INC_BONUS 	= push_swap_bonus.h
@@ -36,7 +37,11 @@ DEP         = $(SRC:%.c=obj/%.d)
 NAME_BONUS  = checker
 SRC_BONUS   = checker_bonus.c \
               parsing_bonus.c \
-              input_scanner_bonus.c
+              input_scanner_bonus.c \
+			  sorting_rules_1.c \
+              sorting_rules_2.c \
+			  $(GNL_DIR)get_next_line.c \
+              $(GNL_DIR)get_next_line_utils.c
 
 OBJ_BONUS   = $(SRC_BONUS:%.c=obj/%.o)
 DEP_BONUS   = $(SRC_BONUS:%.c=obj/%.d)
@@ -47,33 +52,31 @@ all: $(NAME)
 $(NAME): $(OBJ) $(LIBFT)
 	$(CC) $(CC_FLAGS) $(OBJ) $(LIBFT) -o $(NAME)
 
-bonus: $(NAME_BONUS)
+bonus: $(NAME) $(NAME_BONUS)
 
 $(NAME_BONUS): $(OBJ_BONUS) $(LIBFT)
 	$(CC) $(CC_FLAGS) $(OBJ_BONUS) $(LIBFT) -o $(NAME_BONUS)
 
 obj/%.o: %.c 
-	@mkdir -p obj
+	@mkdir -p $(dir $@)
 	$(CC) $(CC_FLAGS) $(INCLUDES) -c $< -o $@
 
 $(LIBFT): force
 	$(MAKE) bonus -C $(LIBFT_DIR)
 
-force :
-	$(MAKE) bonus -C $(LIBFT_DIR)
+force:
+	@true
 
 clean:
 	rm -rf obj
-	rm -rf $(OBJ) $(DEP)
 	$(MAKE) clean -C $(LIBFT_DIR)
 
 fclean: clean
-	rm -rf obj
-	rm -rf $(NAME)
+	rm -rf $(NAME) $(NAME_BONUS)
 	$(MAKE) fclean -C $(LIBFT_DIR)
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re force bonus
 
--include $(DEP)
+-include $(DEP) $(DEP_BONUS)
