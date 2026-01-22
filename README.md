@@ -17,8 +17,15 @@ This project allowed us to discover and deepen our knowledge of:
 ### 1. Compilation
 To use this program, start by compiling the source files using the following command:
 
+Mandatory part
+
 ```bash
 make
+```
+For bonus part
+
+```bash
+make bonus
 ```
 
 ### 2. Running Push_swap
@@ -128,27 +135,62 @@ Phase 1: Push Min to B          Phase 2: Sort & Return
 For medium-sized datasets (10 to ~500 arguments), we utilize a **Butterfly Sort**. This approach uses dynamic chunks based on the square root of the total size to distribute numbers into Stack B in a specific pattern, facilitating a highly efficient return to Stack A.
 
 ```text
-Example: Handling values relative to a dynamic chunk size
+-----------------------------------------------------------------------
+STEP 1: Process Value '1'
+-----------------------------------------------------------------------
+State:    A: [ 1, 2, 0 ]    B: [ ]          i: 0
+Logic:    
+   - Is 1 <= i (0)? NO.
+   - Is 1 <= i + bucket? YES.
+Action:   pb (Push only) -> i becomes 1.
 
+Result:   B: [ 1 ]          (1 stays at Top)
+
+-----------------------------------------------------------------------
+STEP 2: Process Value '2'
+-----------------------------------------------------------------------
+State:    A: [ 2, 0 ]       B: [ 1 ]        i: 1
+Logic:
+   - Is 2 <= i (1)? NO.
+   - Is 2 <= i + bucket? YES.
+Action:   pb (Push only) -> i becomes 2.
+
+Result:   B: [ 2, 1 ]       (2 stays at Top)
+
+-----------------------------------------------------------------------
+STEP 3: Process Value '0'
+-----------------------------------------------------------------------
 State:    A: [ 0 ]          B: [ 2, 1 ]     i: 2
 Logic:
-   - Is 0 <= i (2)? YES (It's a "small" value).
-Action:   pb + rb (Push AND Rotate B)
+   - Is 0 <= i (2)? YES (It's a "small" value relative to current progress).
+Action:   pb + rb (Push AND Rotate B) -> i becomes 3.
 
    1. Push:   B becomes [ 0, 2, 1 ]
-   2. Rotate: B becomes [ 2, 1, 0 ]  <-- '0' sent to bottom!
+   2. Rotate: B becomes [ 2, 1, 0 ]  <-- '0' is sent to the bottom!
 
-FINAL SHAPE OF B:
-   TOP:    [ 2 ]  <-- Largest values (Pushed last)
+-----------------------------------------------------------------------
+FINAL SHAPE
+-----------------------------------------------------------------------
+Stack B: [ 2, 1, 0 ]
+
+   TOP:    [ 2 ]  <-- Largest values (Pushed last, kept at top)
    BOTTOM: [ 0 ]  <-- Smallest values (Rotated away)
+
+MOVING BACK TO A (pa)
+Stack A: [ 0, 1, 2 ]
 ```
 
 * **Phase 1: Butterfly Distribution (A to B)**
-    * Iterates through A. If a number is within the current range:
-        * Push to B (`pb`).
-        * **Optimization:** If the number is in the *lower half* of the range, rotate B (`rb`). This keeps large numbers at the top and small numbers at the bottom.
+    * The algorithm first calculates a dynamic chunk size based on $\sqrt{n}$.
+    * It iterates through Stack A. If a number is within the current chunk range index:
+        1.  It is pushed to B (`pb`).
+        2.  **Optimization:** If the number is in the *lower half* of the current range (`val <= count`), Stack B is rotated (`rb`). This sends smaller numbers to the bottom of B and keeps larger numbers at the top, creating a specific distribution (a "butterfly" shape) that minimizes traversal later.
+    * If the number is outside the current range (`val > count + chunk`), Stack A is rotated (`ra`) to find the next candidate.
+
 * **Phase 2: Greedy Return (B to A)**
-    * Locates the maximum value in B and calculates the shortest path (rotation or reverse rotation) to bring it to the top before pushing back to A.
+    * Once Stack A is empty, the algorithm moves elements back from B to A.
+    * Since B is roughly sorted (due to the butterfly distribution), the algorithm looks for the maximum value (current size - 1).
+    * It calculates the position of this value (`ft_whereis`) and determines the most efficient rotation path—either standard rotation (`rb`) or reverse rotation (`rrb`)—to bring the target value to the top before pushing to A.
 
 ### 3. Large Inputs: Radix Sort 🚀
 * **Source:** `complex_swap.c`
@@ -157,21 +199,53 @@ FINAL SHAPE OF B:
 For large datasets (typically > 500 arguments), we employ a binary **Radix Sort**. A crucial prerequisite is **Coordinate Compression** (Indexing) to handle negative numbers or large gaps.
 
 ```text
-PASS 1: Check Bit 0 (LSB) | 0s to B, 1s Rotate A
---------------------------------------------------
-Input: [ 2(..0), 5(..1), 4(..0), 1(..1) ]
+INITIAL STACK A: [ 2, 5, 4, 1 ]  (Binary: 010, 101, 100, 001)
 
+---------------------------------------------------------------
+PASS 1: Check Bit 0 (LSB) | 0s to B, 1s Rotate A
+---------------------------------------------------------------
 1. Processing:
-   - 2 -> pb (Bit 0)
-   - 5 -> ra (Bit 1)
-   - ...
+   - 2 (..0) -> pb   | B: [2]
+   - 5 (..1) -> ra   | A: [4, 1, 5] (5 rotated)
+   - 4 (..0) -> pb   | B: [4, 2]
+   - 1 (..1) -> ra   | A: [5, 1]    (1 rotated)
+
+2. Return B to A (pa):
+   - Push 4, then 2.
+   State: A: [ 2, 4, 5, 1 ]  <-- Sorted by last bit (0,0,1,1)
+
+---------------------------------------------------------------
+PASS 2: Check Bit 1       | 0s to B, 1s Rotate A
+---------------------------------------------------------------
+1. Processing (Input: 2, 4, 5, 1):
+   - 2 (010) -> Bit is 1 -> ra | A: [4, 5, 1, 2]
+   - 4 (100) -> Bit is 0 -> pb | B: [4]
+   - 5 (101) -> Bit is 0 -> pb | B: [5, 4]
+   - 1 (001) -> Bit is 0 -> pb | B: [1, 5, 4]
+
+2. Return B to A (pa):
+   - Push 1, then 5, then 4.
+   State: A: [ 4, 5, 1, 2 ]  <-- Sorted by last 2 bits
+
+---------------------------------------------------------------
+PASS 3: Check Bit 2 (MSB) | 0s to B, 1s Rotate A
+---------------------------------------------------------------
+1. Processing (Input: 4, 5, 1, 2):
+   - 4 (100) -> Bit is 1 -> ra | A: [5, 1, 2, 4]
+   - 5 (101) -> Bit is 1 -> ra | A: [1, 2, 4, 5]
+   - 1 (001) -> Bit is 0 -> pb | B: [1]         , A: [2, 4, 5]
+   - 2 (010) -> Bit is 0 -> pb | B: [2, 1]      , A: [4, 5]
+
+2. Return B to A (pa):
+   - Push 2, then Push 1 onto A.
    
-2. Result after Pass 1:
-   Stack A is sorted by the last bit.
-   Repeat for Bit 1, Bit 2, etc.
+   FINAL STATE: [ 1, 2, 4, 5 ]  <-- FULLY SORTED!
 ```
 
-* **Coordinate Compression:** Real values are mapped to their relative rank (0 to N-1).
+* **Coordinate Compression:**
+    * Radix sort depends on bit manipulation. To handle negative numbers or large integers efficiently, the actual values are replaced by their relative rank (index) from $0$ to $N-1$.
+    * This is achieved by sorting a temporary integer array and mapping the linked list content to these sorted indices (`index_table`).
+
 * **Bitwise Sorting:** The algorithm iterates through bits (0 to 31).
     * If bit is `0` -> Push to B.
     * If bit is `1` -> Rotate A.
