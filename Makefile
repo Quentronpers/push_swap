@@ -1,8 +1,23 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/01/22 09:31:43 by qdecross          #+#    #+#              #
+#    Updated: 2026/01/22 09:39:49 by qdecross         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
 CC          = cc
 CC_FLAGS    = -Werror -Wall -Wextra -MMD -MP
 LIBFT_DIR   = libft/
 LIBFT       = $(LIBFT_DIR)libft.a
 INC         = push_swap.h
+INC_BONUS 	= push_swap_bonus.h
+NAME        = push_swap
+INCLUDES    = -I. -I$(LIBFT_DIR)
 SRC         = parsing.c \
               algo_selector.c\
               flags.c \
@@ -17,13 +32,25 @@ SRC         = parsing.c \
               main.c
 OBJ         = $(SRC:%.c=obj/%.o)
 DEP         = $(SRC:%.c=obj/%.d)
-NAME        = push_swap
-INCLUDES    = -I. -I$(LIBFT_DIR) 
+
+NAME_BONUS  = checker
+SRC_BONUS   = checker_bonus.c \
+              parsing_bonus.c \
+              input_scanner_bonus.c
+
+OBJ_BONUS   = $(SRC_BONUS:%.c=obj/%.o)
+DEP_BONUS   = $(SRC_BONUS:%.c=obj/%.d)
+ 
 
 all: $(NAME)
 
 $(NAME): $(OBJ) $(LIBFT)
 	$(CC) $(CC_FLAGS) $(OBJ) $(LIBFT) -o $(NAME)
+
+bonus: $(NAME_BONUS)
+
+$(NAME_BONUS): $(OBJ_BONUS) $(LIBFT)
+	$(CC) $(CC_FLAGS) $(OBJ_BONUS) $(LIBFT) -o $(NAME_BONUS)
 
 obj/%.o: %.c 
 	@mkdir -p obj

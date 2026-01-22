@@ -1,0 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   checker_bonus.h                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
+/*   Updated: 2026/01/22 09:42:54 by qdecross         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CHECKER_BONUS_H
+# define CHECKER_BONUS_H
+
+# include "push_swap.h"
+
+size_t	ft_checker_parsing(size_t i,
+			char **argv, t_flagtype *count, t_list **ls);
+int		ft_error_bonus(t_list **lst_a);
+int		ft_input_scanner(t_list **lst_a, t_stats *stats);
+
+#endif

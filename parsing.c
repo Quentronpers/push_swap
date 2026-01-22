@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
+/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 10:03:05 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/22 09:08:50 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,23 +34,21 @@ static size_t	ft_scan(char *c, t_flagtype *count)
 	space = 1;
 	i = 0;
 	test = ft_testflag(c, count);
-	if (test == 1)
-		return (1);
-	if (test == 3)
-		return (3);
-	if ((c[i] >= '0' && c[i] <= '9') || (c[i] == '-' && c[i + 1] != '-'))
+	if (test == 1 || test == 3)
+		return (test);
+	if (!ft_isdigit(c[i]) && (c[i] != '-' || c[i + 1] == '-'))
+		return (space);
+	i++;
+	while (c[i])
 	{
-		i++;
-		while (c[i])
-		{
-			if (ft_isdigit(c[i]) == 0 && (c[i] != ' ' && c[i] != '-'))
-				return (1);
-			if (c[i++] == ' ')
-				space = 2;
-		}
-		if (space != 2)
-			return (0);
+		if ((!ft_isdigit(c[i]) && c[i] != ' ' && c[i] != '-')
+			|| (c[i] == '-' && (c[i - 1] != ' ' || !ft_isdigit(c[i + 1]))))
+			return (1);
+		if (c[i++] == ' ')
+			space = 2;
 	}
+	if (space != 2)
+		return (0);
 	return (space);
 }
 
