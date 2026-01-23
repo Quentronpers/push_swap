@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 09:27:54 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/22 13:16:55 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 11:01:14 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,9 +66,9 @@ int	ft_input_scanner(t_list **lst_a, t_stats *stats)
 			ft_r(lst_a, 0, stats);
 		else
 			i = (ft_input_scanner_2(line, lst_a, &lst_b, stats));
-		free(line);
 		if (i == 1)
 			break ;
+		free(line);
 		line = get_next_line(0);
 	}
 	ft_free(line, &lst_b);
