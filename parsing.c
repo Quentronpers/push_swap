@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/23 10:25:50 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/23 10:29:24 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ static size_t	parsing_utils(char	**stack, char *argv, t_list **ls)
 	while (stack[j])
 	{
 		res = ft_atoi(stack[j]);
-		if (res < -MIN || res > MAX)
+		if (res < MIN || res > MAX)
 			return (1);
 		if (ft_lstadd_back(ls,
 				ft_lstnew(res)) == 1)
@@ -97,7 +97,7 @@ size_t	ft_parsing(size_t i, char **argv, t_flagtype *count, t_list **ls)
 		if (scan == 0)
 		{
 			scan = ft_atoi(argv[i]);
-			if (scan < -MIN || scan > MAX)
+			if (scan < MIN || scan > MAX)
 				return (1);
 			if (ft_lstadd_back(ls, ft_lstnew(scan)) == 1)
 				return (1);
