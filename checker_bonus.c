@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/21 16:42:28 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/22 13:03:15 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 08:18:43 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,4 +44,3 @@ int	main(int argc, char **argv)
 	ft_lstclear(&lst_a, NULL);
 	return (0);
 }
-
