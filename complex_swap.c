@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/14 08:54:29 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/21 13:50:26 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 10:10:04 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,9 +66,9 @@ static	void	set_index(t_list *lst, int *tab, size_t size)
 		i = 0;
 		while (i < size)
 		{
-			if ((int)(ssize_t)tmp->content == (int)tab[i])
+			if (tmp->content == (int)tab[i])
 			{
-				tmp->content = (void *)(ssize_t)i;
+				tmp->content = (ssize_t)i;
 				break ;
 			}
 			i++;
@@ -90,7 +90,7 @@ size_t	index_table(t_list *lst, size_t size)
 		return (1);
 	while (i < size)
 	{
-		tab[i] = (int)(ssize_t)tmp->content;
+		tab[i] = tmp->content;
 		tmp = tmp->next;
 		i++;
 	}
@@ -116,7 +116,7 @@ void	radix_sort(t_list **lst_a, t_list **lst_b, size_t size, t_stats *stats)
 		tmp_size = size + 1;
 		while (--tmp_size > 0)
 		{
-			if ((((int)(ssize_t)(*lst_a)->content >> i) & 1) == 0)
+			if ((((*lst_a)->content >> i) & 1) == 0)
 				ft_p(lst_b, lst_a, 1, stats);
 			else
 				ft_r(lst_a, 0, stats);

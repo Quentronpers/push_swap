@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 08:57:13 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/23 09:34:24 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 10:16:24 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 
 typedef struct s_list
 {
-	void			*content;
+	long long		content;
 	struct s_list	*next;
 }	t_list;
 
@@ -68,15 +68,15 @@ void			ft_putnbr_fd(int n, int fd);
 
 /* Bonus functions */
 
-t_list			*ft_lstnew(void *content);
+t_list			*ft_lstnew(long long content);
 void			ft_lstadd_front(t_list **lst, t_list *new);
 int				ft_lstsize(t_list *lst);
 t_list			*ft_lstlast(t_list *lst);
 int				ft_lstadd_back(t_list **lst, t_list *new);
-void			ft_lstdelone(t_list *lst, void (*del)(void*));
-void			ft_lstclear(t_list **lst, void (*del)(void*));
-void			ft_lstiter(t_list *lst, void (*f)(void *));
-t_list			*ft_lstmap(t_list *lst, void *(*f)(void *),
-					void (*del)(void *));
+void			ft_lstdelone(t_list *lst, void (*del)(long long));
+void			ft_lstclear(t_list **lst, void (*del)(long long));
+void			ft_lstiter(t_list *lst, void (*f)(long long));
+t_list			*ft_lstmap(t_list *lst, void *(*f)(long long),
+					void (*del)(long long));
 
 #endif

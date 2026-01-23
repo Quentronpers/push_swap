@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:47:56 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/23 08:57:54 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 09:54:11 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,14 @@ static void	sort_three(t_list **lst, t_stats *stats)
 	ssize_t	b;
 	ssize_t	c;
 
-	a = (ssize_t)(*lst)->content;
-	b = (ssize_t)(*lst)->next->content;
-	c = (ssize_t)(*lst)->next->next->content;
+	a = (*lst)->content;
+	b = (*lst)->next->content;
+	c = (*lst)->next->next->content;
 	if (a > b && a > c)
 		ft_r(lst, 0, stats);
 	else if (b > a && b > c)
 		ft_rrx(lst, 0, stats);
-	if ((ssize_t)(*lst)->content > (ssize_t)(*lst)->next->content)
+	if ((*lst)->content > (*lst)->next->content)
 		ft_swap(lst, 0, stats);
 }
 
@@ -33,11 +33,11 @@ static ssize_t	get_min_value(t_list *lst)
 {
 	ssize_t	min;
 
-	min = (ssize_t)lst->content;
+	min = lst->content;
 	while (lst)
 	{
-		if ((ssize_t)lst->content < min)
-			min = (ssize_t)lst->content;
+		if (lst->content < min)
+			min = lst->content;
 		lst = lst->next;
 	}
 	return (min);
@@ -56,9 +56,9 @@ void	selection_sort(t_list **lst_a, t_list **lst_b, size_t size,
 	while (--size > 3)
 	{
 		min = get_min_value(*lst_a);
-		if ((ssize_t)(*lst_a)->next->content == min)
+		if ((*lst_a)->next->content == min)
 			ft_swap(lst_a, 0, stats);
-		while ((ssize_t)(*lst_a)->content != min)
+		while ((*lst_a)->content != min)
 			ft_r(lst_a, 0, stats);
 		ft_p(lst_b, lst_a, 1, stats);
 	}

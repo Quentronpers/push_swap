@@ -6,24 +6,24 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 12:11:46 by qdecross          #+#    #+#             */
-/*   Updated: 2025/11/19 09:17:01 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 10:18:24 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
+t_list	*ft_lstmap(t_list *lst, void *(*f)(long long), void (*del)(long long))
 {
-	t_list	*new_lst;
-	t_list	*new_ctnt;
-	char	*content;
+	t_list		*new_lst;
+	t_list		*new_ctnt;
+	long long	content;
 
 	if (!lst || !f || !del)
 		return (NULL);
 	new_lst = NULL;
 	while (lst)
 	{
-		content = f(lst->content);
+		content = (long long)f(lst->content);
 		new_ctnt = ft_lstnew(content);
 		if (!new_ctnt)
 		{

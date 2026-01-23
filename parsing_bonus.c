@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/22 09:45:36 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 09:53:13 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ static size_t	checker_parsing_utils(char	**stack, char *argv, t_list **ls)
 		if (res < -2147483648 || res > 2147483647)
 			return (1);
 		if (ft_lstadd_back(ls,
-				ft_lstnew((void *)res)) == 1)
+				ft_lstnew(res)) == 1)
 			return (1);
 		j++;
 	}
@@ -96,7 +96,7 @@ size_t	ft_checker_parsing(size_t i,
 			scan = ft_atoi(argv[i]);
 			if (scan < -2147483648 || scan > 2147483647)
 				return (1);
-			if (ft_lstadd_back(ls, ft_lstnew((void *)scan)) == 1)
+			if (ft_lstadd_back(ls, ft_lstnew(scan)) == 1)
 				return (1);
 		}
 		i++;

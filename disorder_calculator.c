@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 13:42:12 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/23 09:34:17 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 09:52:38 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ static	double	loop_and_double(t_list	*i, double	*mistakes)
 		while (j)
 		{
 			total_pairs++;
-			if ((int)(ssize_t)i->content > (int)(ssize_t)j->content)
+			if (i->content > j->content)
 				(*mistakes)++;
-			if ((int)(ssize_t)i->content == (int)(ssize_t)j->content)
+			if (i->content == j->content)
 				return (-1);
 			j = j->next;
 		}
