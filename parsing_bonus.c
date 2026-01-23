@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/23 09:53:13 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 10:25:28 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static size_t	checker_parsing_utils(char	**stack, char *argv, t_list **ls)
 	while (stack[j])
 	{
 		res = ft_atoi(stack[j]);
-		if (res < -2147483648 || res > 2147483647)
+		if (res < -MIN || res > MAX)
 			return (1);
 		if (ft_lstadd_back(ls,
 				ft_lstnew(res)) == 1)
@@ -94,7 +94,7 @@ size_t	ft_checker_parsing(size_t i,
 		if (scan == 0)
 		{
 			scan = ft_atoi(argv[i]);
-			if (scan < -2147483648 || scan > 2147483647)
+			if (scan < -MIN || scan > MAX)
 				return (1);
 			if (ft_lstadd_back(ls, ft_lstnew(scan)) == 1)
 				return (1);

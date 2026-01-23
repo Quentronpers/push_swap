@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/23 09:34:26 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 10:25:13 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@
 # define MEDIUM_SIZE_MIN 10
 # define MEDIUM_SIZE_MAX 1500
 # define COMPLEX_SIZE 1500
+# define MIN -2147483648
+# define MAX 2147483647
 
 typedef struct s_stats
 {
