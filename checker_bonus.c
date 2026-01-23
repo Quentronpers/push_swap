@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/21 16:42:28 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/23 08:18:43 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 15:40:03 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,7 @@ int	main(int argc, char **argv)
 	if (ft_checker_parsing(1, argv, &count, &lst_a) == 1 || count.szstk <= 1)
 		return (ft_error_bonus(&lst_a, true));
 	disorder(lst_a, &stats);
-	if (stats.disorder == -1 || is_array_sorted(lst_a) == 1
-		|| ft_input_scanner(&lst_a, &stats) == 1)
+	if (stats.disorder == -1 || ft_input_scanner(&lst_a, &stats) == 1)
 		return (ft_error_bonus(&lst_a, true));
 	if (is_array_sorted(lst_a) == 1)
 		ft_putendl_fd("OK", 1);

@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 09:06:24 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/23 09:47:34 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 15:36:25 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,10 +113,7 @@ void	bucket_sort(t_list **lst_a, t_list **lst_b,
 
 	if (!lst_a || !*lst_a || is_array_sorted(*lst_a)
 		|| index_table(*lst_a, count->szstk) == 1)
-	{
-		count->error = 1;
 		return ;
-	}
 	stats->strategy = "Medium";
 	stats->complexity = "O(n √ n)";
 	bucket_size = (int)ft_sqrt(count->szstk);

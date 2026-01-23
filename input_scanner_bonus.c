@@ -6,18 +6,24 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 09:27:54 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/23 11:01:14 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 15:52:13 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-static	int	ft_free(char *line, t_list **lst_b)
+static	int	ft_free(char *line, t_list **lst_b, int check)
 {
 	if (line)
 		free(line);
-	ft_error_bonus(lst_b, false);
-	return (1);
+	if (check == 0)
+	{
+		ft_error_bonus(lst_b, false);
+		return (1);
+	}
+	else
+		ft_lstclear(lst_b, NULL);
+	return (0);
 }
 
 static	int	ft_input_scanner_2(char *line, t_list **lst_a,
@@ -59,7 +65,7 @@ int	ft_input_scanner(t_list **lst_a, t_stats *stats)
 	stats->print_logs = 1;
 	line = get_next_line(0);
 	if (!line)
-		return (ft_free(line, &lst_b));
+		return (ft_free(line, &lst_b, 1));
 	while (line)
 	{
 		if (ft_strncmp(line, "ra\n", 3) == 0)
@@ -71,6 +77,6 @@ int	ft_input_scanner(t_list **lst_a, t_stats *stats)
 		free(line);
 		line = get_next_line(0);
 	}
-	ft_free(line, &lst_b);
+	ft_free(line, &lst_b, 0);
 	return (i);
 }

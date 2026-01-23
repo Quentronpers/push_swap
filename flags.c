@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 09:01:41 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 13:56:26 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 15:57:24 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,15 @@ static	size_t	ft_flag(char *flag, t_flagtype *count)
 {
 	if (flag)
 	{
-		if (ft_strncmp(flag, "--simple", 8) == 0)
+		if (ft_strncmp(flag, "--simple", 9) == 0)
 			count->simple++;
-		else if (ft_strncmp(flag, "--medium", 8) == 0)
+		else if (ft_strncmp(flag, "--medium", 9) == 0)
 			count->medium++;
-		else if (ft_strncmp(flag, "--complex", 9) == 0)
+		else if (ft_strncmp(flag, "--complex", 10) == 0)
 			count->complex++;
-		else if (ft_strncmp(flag, "--adaptive", 10) == 0)
+		else if (ft_strncmp(flag, "--adaptive", 11) == 0)
 			count->adaptative++;
-		else if (ft_strncmp(flag, "--bench", 7) == 0)
+		else if (ft_strncmp(flag, "--bench", 8) == 0)
 			count->bench++;
 		else
 			return (1);
