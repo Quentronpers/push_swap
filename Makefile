@@ -6,12 +6,13 @@
 #    By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/22 09:31:43 by qdecross          #+#    #+#              #
-#    Updated: 2026/01/22 13:30:47 by qdecross         ###   ########.fr        #
+#    Updated: 2026/01/23 09:48:04 by qdecross         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC          = cc
-CC_FLAGS    = -Werror -Wall -Wextra -MMD -MP -g
+CC_FLAGS    = -Wall -Wextra -MMD -MP
+
 LIBFT_DIR   = libft/
 GNL_DIR		= get_next_line/
 LIBFT       = $(LIBFT_DIR)libft.a

@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/20 09:06:24 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 13:50:39 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 09:47:34 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,31 +78,32 @@ static void	stack_b(t_list **a, t_list **b, int bucket, t_stats *s)
 	}
 }
 
-double	ft_sqrt(double n)
+static double	ft_sqrt(double n)
 {
 	double	min;
 	double	max;
-	double	milieu;
+	double	mid;
 	double	precision;
 
 	precision = 0.01;
 	min = 0;
 	max = n;
+	mid = 0.01;
 	if (n < 0)
 		return (-1.0);
-	if (n == 0 || n == 1)
+	if (n == 0.0 || n == 1.0)
 		return (n);
 	if (n < 1)
 		max = 1.0;
 	while ((max - min) > precision)
 	{
-		milieu = (min + max) / 2;
-		if (milieu * milieu > n)
-			max = milieu;
+		mid = (min + max) / 2;
+		if (mid * mid > n)
+			max = mid;
 		else
-			min = milieu;
+			min = mid;
 	}
-	return (milieu);
+	return (mid);
 }
 
 void	bucket_sort(t_list **lst_a, t_list **lst_b,

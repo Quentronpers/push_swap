@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 11:42:48 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/21 13:26:04 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/23 09:41:46 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static int	ft_error(t_list **lst_a)
 {
 	ft_lstclear(lst_a, NULL);
 	ft_putstr_fd("Error\n", 2);
-	return (0);
+	return (42);
 }
 
 int	main(int argc, char **argv)
