@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/23 10:29:30 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/26 09:47:00 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,15 @@ static size_t	ft_checker_scan(char *c)
 
 	space = 1;
 	i = 0;
-	if (!ft_isdigit(c[i]) && (c[i] != '-' || c[i + 1] == '-'))
+	if ((!ft_isdigit(c[i]) && c[i] != '-' && c[i] != '+')
+		|| ((c[i] == '-' || c[i] == '+') && !ft_isdigit(c[i + 1])))
 		return (space);
 	i++;
 	while (c[i])
 	{
-		if ((!ft_isdigit(c[i]) && c[i] != ' ' && c[i] != '-')
-			|| (c[i] == '-' && (c[i - 1] != ' ' || !ft_isdigit(c[i + 1]))))
+		if ((!ft_isdigit(c[i]) && c[i] != ' ' && c[i] != '-' && c[i] != '+')
+			|| ((c[i] == '-' || c[i] == '+') && (!ft_isdigit(c[i + 1])
+					|| (i > 0 && c[i - 1] != ' '))))
 			return (1);
 		if (c[i++] == ' ')
 			space = 2;
