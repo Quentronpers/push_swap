@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/21 16:42:28 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/23 16:25:11 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/26 08:12:47 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	main(int argc, char **argv)
 	disorder(lst_a, &stats);
 	if (stats.disorder == -1 || ft_input_scanner(&lst_a, &stats) == 1)
 		return (ft_error_bonus(&lst_a, true));
-	if (is_array_sorted(lst_a) == 1)
+	if (is_array_sorted(lst_a) == 1 && stats.error != 1)
 		ft_putendl_fd("OK", 1);
 	else
 		ft_putendl_fd("KO", 1);

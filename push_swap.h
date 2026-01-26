@@ -6,7 +6,7 @@
 /*   By: ldemaill <ldemaill@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 11:44:06 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/23 10:25:13 by ldemaill         ###   ########.fr       */
+/*   Updated: 2026/01/26 08:12:19 by ldemaill         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ typedef struct s_stats
 	char		*complexity;
 	size_t		total_ops;
 	size_t		print_logs;
+	size_t		error;
 }	t_stats;
 
 typedef struct s_flagtype
