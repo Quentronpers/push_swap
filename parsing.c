@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 10:05:19 by ldemaill          #+#    #+#             */
-/*   Updated: 2026/01/23 16:18:56 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/26 09:37:48 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,13 +36,15 @@ static size_t	ft_scan(char *c, t_flagtype *count)
 	test = ft_testflag(c, count);
 	if (test == 1 || test == 3)
 		return (test);
-	if (!ft_isdigit(c[i]) && (c[i] != '-' || c[i + 1] == '-'))
+	if ((!ft_isdigit(c[i]) && c[i] != '-' && c[i] != '+')
+		|| ((c[i] == '-' || c[i] == '+') && !ft_isdigit(c[i + 1])))
 		return (space);
 	i++;
 	while (c[i])
 	{
-		if ((!ft_isdigit(c[i]) && c[i] != ' ' && c[i] != '-')
-			|| (c[i] == '-' && (c[i - 1] != ' ' || !ft_isdigit(c[i + 1]))))
+		if ((!ft_isdigit(c[i]) && c[i] != ' ' && c[i] != '-' && c[i] != '+')
+			|| ((c[i] == '-' || c[i] == '+') && (!ft_isdigit(c[i + 1])
+					|| (i > 0 && c[i - 1] != ' '))))
 			return (1);
 		if (c[i++] == ' ')
 			space = 2;
