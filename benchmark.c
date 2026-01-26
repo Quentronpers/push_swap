@@ -6,7 +6,7 @@
 /*   By: qdecross <qdecross@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/15 10:09:43 by qdecross          #+#    #+#             */
-/*   Updated: 2026/01/22 14:05:49 by qdecross         ###   ########.fr       */
+/*   Updated: 2026/01/26 12:51:06 by qdecross         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ static	void	disorder_printer(t_stats *stats)
 		ft_putchar_fd('%', 2);
 	}
 	else if (stats->disorder == 0.0)
-		ft_putstr_fd("00.00%%", 2);
+		ft_putstr_fd("00.00%", 2);
 	else if (stats->disorder == 1.0)
-		ft_putstr_fd("100.00%%", 2);
+		ft_putstr_fd("100.00%", 2);
 	ft_putstr_fd("\n", 2);
 }
 
